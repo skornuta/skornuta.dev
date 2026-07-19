@@ -1,1378 +1,520 @@
 <!doctype html>
 <html lang="en">
-    <head>
-        <meta charset="UTF-8" />
-        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <title>Stas Kornuta — Embedded Systems &amp; Maker</title>
-        <meta
-            name="description"
-            content="Maker and developer building embedded systems, custom hardware, and web integrations. ESP32, FreeCAD, C++, Spotify API."
-        />
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-        <link
-            href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@300;400;500;600;700&display=swap"
-            rel="stylesheet"
-        />
-        <style>
-            /* ── Tokens ── */
-            :root {
-                --bg: #0a0a0a;
-                --bg-card: #111111;
-                --bg-surface: #161616;
-                --border: #242424;
-                --border-hi: #383838;
-                --accent: #6366f1;
-                --text-1: #ebebeb;
-                --text-2: #717171;
-                --text-3: #3f3f3f;
-                --tag-bg: #181818;
-                --tag-border: #2a2a2a;
-                --tag-text: #8f8f8f;
-            }
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Stas Kornuta — Embedded Systems, 3D Design &amp; Code</title>
 
-            *,
-            *::before,
-            *::after {
-                box-sizing: border-box;
-                margin: 0;
-                padding: 0;
-            }
-            html {
-                scroll-behavior: smooth;
-            }
+  <!-- ── SEO ─────────────────────────────────────────────── -->
+  <meta name="description" content="Stas Kornuta is a maker in the SF Bay Area building hardware end-to-end — ESP32 firmware in C/C++, parametric enclosures in FreeCAD, and web integrations where they matter." />
+  <meta name="author" content="Stas Kornuta" />
+  <meta name="robots" content="index, follow" />
+  <meta name="theme-color" content="#07090b" />
+  <meta name="color-scheme" content="dark" />
+  <link rel="canonical" href="https://skornuta.dev/" />
 
-            body {
-                background: var(--bg);
-                color: var(--text-1);
-                font-family: "Inter", system-ui, sans-serif;
-                -webkit-font-smoothing: antialiased;
-                -moz-osx-font-smoothing: grayscale;
-            }
+  <!-- ── Open Graph ──────────────────────────────────────── -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="skornuta.dev" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:url" content="https://skornuta.dev/" />
+  <meta property="og:title" content="Stas Kornuta — Embedded Systems, 3D Design &amp; Code" />
+  <meta property="og:description" content="Maker in the SF Bay Area building hardware end-to-end — ESP32 firmware in C/C++, parametric enclosures in FreeCAD, and web integrations." />
+  <meta property="og:image" content="https://skornuta.dev/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Stas Kornuta — Embedded systems, 3D design and code" />
 
-            /* ── Scrollbar ── */
-            ::-webkit-scrollbar {
-                width: 4px;
-            }
-            ::-webkit-scrollbar-track {
-                background: var(--bg);
-            }
-            ::-webkit-scrollbar-thumb {
-                background: #2a2a2a;
-                border-radius: 2px;
-            }
+  <!-- ── Twitter ─────────────────────────────────────────── -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Stas Kornuta — Embedded Systems, 3D Design &amp; Code" />
+  <meta name="twitter:description" content="Maker in the SF Bay Area building hardware end-to-end — ESP32 firmware in C/C++, parametric enclosures in FreeCAD, and web integrations." />
+  <meta name="twitter:image" content="https://skornuta.dev/og-image.png" />
 
-            .mono {
-                font-family: "JetBrains Mono", "Courier New", monospace;
-            }
+  <!-- ── Icons & manifest ────────────────────────────────── -->
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="apple-touch-icon" href="/icon-180.png" />
+  <link rel="manifest" href="/site.webmanifest" />
 
-            /* ── Nav ── */
-            .nav-bar {
-                background: rgba(10, 10, 10, 0.92);
-                backdrop-filter: blur(12px);
-                -webkit-backdrop-filter: blur(12px);
-                border-bottom: 1px solid var(--border);
-            }
-            .nav-link {
-                font-family: "JetBrains Mono", monospace;
-                font-size: 0.775rem;
-                color: var(--text-2);
-                text-decoration: none;
-                transition: color 0.12s;
-            }
-            .nav-link:hover {
-                color: var(--text-1);
-            }
+  <!-- ── Fonts ───────────────────────────────────────────── -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
-            /* ── Hero ── */
-            .hero-grid {
-                background-image:
-                    linear-gradient(var(--border) 1px, transparent 1px),
-                    linear-gradient(90deg, var(--border) 1px, transparent 1px);
-                background-size: 64px 64px;
-            }
-            .hero-veil {
-                position: absolute;
-                bottom: 0;
-                left: 0;
-                right: 0;
-                height: 50%;
-                background: linear-gradient(to bottom, transparent, var(--bg));
-                pointer-events: none;
-            }
+  <link rel="stylesheet" href="styles.css" />
 
-            /* ── Buttons ── */
-            .btn-primary {
-                display: inline-flex;
-                align-items: center;
-                gap: 7px;
-                font-family: "JetBrains Mono", monospace;
-                font-size: 0.8rem;
-                font-weight: 500;
-                padding: 10px 22px;
-                border-radius: 4px;
-                background: var(--accent);
-                color: #fff;
-                text-decoration: none;
-                border: 1px solid #4f52d4;
-                cursor: pointer;
-                transition: background 0.12s;
-                white-space: nowrap;
-            }
-            .btn-primary:hover {
-                background: #4f52d4;
-            }
+  <!-- Flag JS availability before paint so reveal styles only apply with JS -->
+  <script>document.documentElement.classList.add('js');</script>
 
-            .btn-ghost {
-                display: inline-flex;
-                align-items: center;
-                gap: 7px;
-                font-family: "JetBrains Mono", monospace;
-                font-size: 0.8rem;
-                font-weight: 500;
-                padding: 10px 22px;
-                border-radius: 4px;
-                background: transparent;
-                color: var(--text-1);
-                text-decoration: none;
-                border: 1px solid var(--border-hi);
-                cursor: pointer;
-                transition:
-                    background 0.12s,
-                    border-color 0.12s;
-                white-space: nowrap;
-            }
-            .btn-ghost:hover {
-                background: var(--bg-surface);
-                border-color: #545454;
-            }
+  <!-- ── Structured data ─────────────────────────────────── -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Stas Kornuta",
+    "url": "https://skornuta.dev/",
+    "email": "mailto:kornutastanislaw@gmail.com",
+    "jobTitle": "Embedded Systems Maker",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "San Francisco Bay Area",
+      "addressRegion": "CA",
+      "addressCountry": "US"
+    },
+    "sameAs": ["https://github.com/skornuta"],
+    "knowsAbout": ["ESP32", "Embedded C/C++", "FreeCAD", "PlatformIO", "Sub-GHz RF", "3D Printing", "Spotify Web API"]
+  }
+  </script>
+</head>
 
-            /* ── Cards ── */
-            .card {
-                background: var(--bg-card);
-                border: 1px solid var(--border);
-                border-radius: 6px;
-                transition: border-color 0.15s;
-            }
-            .card:hover {
-                border-color: var(--border-hi);
-            }
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="scroll-progress" aria-hidden="true"></div>
 
-            /* ── Section label ── */
-            .label {
-                font-family: "JetBrains Mono", monospace;
-                font-size: 0.68rem;
-                letter-spacing: 0.12em;
-                text-transform: uppercase;
-                color: var(--accent);
-            }
+  <!-- Ambient background layers (decorative) -->
+  <div class="bg-fx" aria-hidden="true">
+    <div class="bg-grid"></div>
+    <div class="bg-vignette"></div>
+    <div class="bg-noise"></div>
+    <div class="cursor-glow" data-glow></div>
+  </div>
 
-            /* ── Tags ── */
-            .tag {
-                font-family: "JetBrains Mono", monospace;
-                font-size: 0.67rem;
-                font-weight: 500;
-                letter-spacing: 0.02em;
-                padding: 3px 8px;
-                border-radius: 3px;
-                background: var(--tag-bg);
-                border: 1px solid var(--tag-border);
-                color: var(--tag-text);
-            }
+  <!-- ══════════ HEADER ══════════ -->
+  <header class="site-header" data-header>
+    <nav class="nav container" aria-label="Primary">
+      <a class="brand" href="#top" aria-label="skornuta.dev — back to top">
+        skornuta<span class="brand-dot">.dev</span><span class="caret" aria-hidden="true">_</span>
+      </a>
 
-            /* ── WIP badge ── */
-            .badge-wip {
-                font-family: "JetBrains Mono", monospace;
-                font-size: 0.6rem;
-                font-weight: 600;
-                letter-spacing: 0.1em;
-                text-transform: uppercase;
-                padding: 3px 8px;
-                border-radius: 3px;
-                background: rgba(234, 179, 8, 0.07);
-                border: 1px solid rgba(234, 179, 8, 0.18);
-                color: #a87f0a;
-            }
+      <ul class="nav-links">
+        <li><a class="nav-link" href="#projects">Projects</a></li>
+        <li><a class="nav-link" href="#stack">Stack</a></li>
+        <li><a class="nav-link" href="#about">About</a></li>
+        <li><a class="nav-link" href="#contact">Contact</a></li>
+      </ul>
 
-            /* ── Skill pills ── */
-            .skill-pill {
-                display: inline-block;
-                padding: 5px 11px;
-                border-radius: 4px;
-                background: var(--bg-card);
-                border: 1px solid var(--border);
-                font-family: "JetBrains Mono", monospace;
-                font-size: 0.76rem;
-                color: var(--text-2);
-                transition: border-color 0.12s, color 0.12s;
-                white-space: nowrap;
-            }
-            .skill-pill:hover {
-                border-color: var(--border-hi);
-                color: var(--text-1);
-            }
+      <div class="nav-actions">
+        <a class="nav-github" href="https://github.com/skornuta" target="_blank" rel="noopener noreferrer" aria-label="Stas Kornuta on GitHub">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55v-2.15c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.69 1.25 3.35.96.1-.75.4-1.25.73-1.54-2.55-.29-5.23-1.28-5.23-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.58.23 2.75.11 3.04.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.25 5.67.41.35.78 1.05.78 2.13v3.16c0 .31.21.67.8.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+          <span>GitHub</span>
+        </a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu" data-menu-toggle>
+          <span class="menu-toggle-bar"></span>
+          <span class="menu-toggle-bar"></span>
+        </button>
+      </div>
+    </nav>
+  </header>
 
-            /* ── Stack category header ── */
-            .cat-label {
-                font-family: "JetBrains Mono", monospace;
-                font-size: 0.66rem;
-                letter-spacing: 0.1em;
-                text-transform: uppercase;
-                color: var(--text-3);
-                padding-bottom: 12px;
-                margin-bottom: 12px;
-                border-bottom: 1px solid var(--border);
-            }
+  <!-- Mobile menu -->
+  <div class="mobile-menu" id="mobile-menu" data-menu hidden>
+    <nav aria-label="Mobile">
+      <ul class="mobile-menu-links">
+        <li><a href="#projects" data-menu-link><span class="menu-num">01</span>Projects</a></li>
+        <li><a href="#stack" data-menu-link><span class="menu-num">02</span>Stack</a></li>
+        <li><a href="#about" data-menu-link><span class="menu-num">03</span>About</a></li>
+        <li><a href="#contact" data-menu-link><span class="menu-num">04</span>Contact</a></li>
+      </ul>
+    </nav>
+    <div class="mobile-menu-foot">
+      <a href="mailto:kornutastanislaw@gmail.com">kornutastanislaw@gmail.com</a>
+      <a href="https://github.com/skornuta" target="_blank" rel="noopener noreferrer">github.com/skornuta</a>
+    </div>
+  </div>
 
-            /* ── Visual placeholders ── */
-            .vis {
-                background: var(--bg-surface);
-                border: 1px solid var(--border);
-                border-radius: 4px;
-                display: flex;
-                align-items: center;
-                justify-content: center;
-                flex-direction: column;
-                gap: 8px;
-                text-align: center;
-                font-family: "JetBrains Mono", monospace;
-                font-size: 0.66rem;
-                color: var(--text-3);
-            }
+  <main id="main">
+    <!-- ══════════ HERO ══════════ -->
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="container hero-inner">
+        <div class="hero-copy">
+          <p class="status-pill" data-reveal>
+            <span class="led led-green" aria-hidden="true"></span>
+            Available for internships &amp; collaborations
+          </p>
 
-            /* ── Interests ── */
-            .int-row {
-                display: flex;
-                align-items: center;
-                gap: 12px;
-                padding: 12px 0;
-                border-bottom: 1px solid var(--border);
-            }
-            .int-row:first-of-type {
-                padding-top: 0;
-            }
-            .int-row:last-of-type {
-                border-bottom: none;
-                padding-bottom: 0;
-            }
+          <h1 class="hero-title" id="hero-title" data-reveal>
+            Embedded systems,<br />
+            <em>3D design</em> &amp; code.
+          </h1>
 
-            /* ── Stat divider ── */
-            .div-stat {
-                height: 24px;
-                width: 1px;
-                background: var(--border);
-                flex-shrink: 0;
-            }
+          <p class="hero-lede" data-reveal>
+            I&rsquo;m Stas Kornuta — a maker in the SF&nbsp;Bay&nbsp;Area taking hardware from idea
+            to working device: firmware in C/C++, enclosures in FreeCAD, and web
+            integrations where they earn their place.
+          </p>
 
-            /* ── Footer link ── */
-            .footer-link {
-                font-family: "JetBrains Mono", monospace;
-                font-size: 0.7rem;
-                color: var(--text-3);
-                text-decoration: none;
-                transition: color 0.12s;
-            }
-            .footer-link:hover {
-                color: var(--text-2);
-            }
+          <div class="hero-ctas" data-reveal>
+            <a class="btn btn-primary magnetic" href="#projects">
+              View selected builds
+              <svg class="btn-arrow" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5"/></svg>
+            </a>
+            <a class="btn btn-ghost magnetic" href="#contact">Get in touch</a>
+          </div>
 
-            /* ── Scroll fade-in ── */
-            .fade {
-                opacity: 0;
-                transform: translateY(10px);
-                transition:
-                    opacity 0.4s ease,
-                    transform 0.4s ease;
-            }
-            .fade.on {
-                opacity: 1;
-                transform: none;
-            }
+          <dl class="spec-row" data-reveal aria-label="Core toolchain">
+            <div class="spec"><dt>MCU</dt><dd>ESP32</dd></div>
+            <div class="spec"><dt>Firmware</dt><dd>C / C++</dd></div>
+            <div class="spec"><dt>Build</dt><dd>PlatformIO</dd></div>
+            <div class="spec"><dt>CAD</dt><dd>FreeCAD</dd></div>
+          </dl>
+        </div>
 
-            /* ── LED blink ── */
-            @keyframes led {
-                0%,
-                49% {
-                    background: #c73232;
-                }
-                50%,
-                100% {
-                    background: #2040c8;
-                }
-            }
-            .led {
-                animation: led 1s step-end infinite;
-            }
-
-            /* ── Responsive ── */
-            @media (max-width: 900px) {
-                .stack-cols {
-                    grid-template-columns: 1fr 1fr !important;
-                }
-            }
-            @media (max-width: 680px) {
-                .two-col,
-                .stack-cols,
-                .about-cols,
-                .freecad-cols {
-                    grid-template-columns: 1fr !important;
-                }
-                .stat-row {
-                    gap: 20px !important;
-                }
-                .div-stat {
-                    display: none;
-                }
-                .spotify-cols {
-                    grid-template-columns: 1fr !important;
-                }
-                .spotify-vis {
-                    display: none;
-                }
-            }
-        </style>
-    </head>
-    <body>
-        <!-- NAV -->
-        <header
-            class="nav-bar"
-            style="position: fixed; top: 0; left: 0; right: 0; z-index: 50"
-        >
-            <div
-                style="
-                    max-width: 1140px;
-                    margin: 0 auto;
-                    padding: 0 32px;
-                    height: 52px;
-                    display: flex;
-                    align-items: center;
-                    justify-content: space-between;
-                "
-            >
-                <a href="#hero" style="text-decoration: none">
-                    <span
-                        class="mono"
-                        style="
-                            font-size: 0.875rem;
-                            font-weight: 600;
-                            color: var(--text-1);
-                        "
-                        >Stas Kornuta</span
-                    >
-                </a>
-                <nav style="display: flex; align-items: center; gap: 32px">
-                    <a href="#projects" class="nav-link">Projects</a>
-                    <a href="#stack" class="nav-link">Stack</a>
-                    <a href="#about" class="nav-link">About</a>
-                    <a href="#contact" class="nav-link">Contact</a>
-                    <a
-                        href="https://github.com/skornuta"
-                        target="_blank"
-                        rel="noopener"
-                        class="nav-link"
-                        style="
-                            display: inline-flex;
-                            align-items: center;
-                            gap: 5px;
-                        "
-                    >
-                        <svg
-                            width="13"
-                            height="13"
-                            viewBox="0 0 24 24"
-                            fill="currentColor"
-                        >
-                            <path
-                                d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0 1 12 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"
-                            />
-                        </svg>
-                        GitHub
-                    </a>
-                </nav>
+        <div class="hero-visual" data-reveal>
+          <div class="devboard" data-tilt aria-label="Simulated dev console boot log" role="img">
+            <div class="devboard-head" aria-hidden="true">
+              <span class="devboard-title">SK-01&nbsp;//&nbsp;DEV&nbsp;CONSOLE</span>
+              <span class="devboard-leds">
+                <i class="led led-green led-blink"></i>
+                <i class="led led-amber"></i>
+                <i class="led led-dim"></i>
+              </span>
             </div>
+            <div class="devboard-screen">
+              <ul class="boot-log" data-bootlog aria-hidden="true">
+                <li>SK-01 firmware v0.9.4 — boot</li>
+                <li>&gt; mcu: ESP32-D @ 240 MHz ...... ok</li>
+                <li>&gt; sram: 520 KB ................. ok</li>
+                <li>&gt; display: GC9A01 240x240 ..... ok</li>
+                <li>&gt; wifi: station mode .......... ok</li>
+                <li>&gt; oauth2: token refreshed ..... ok</li>
+                <li data-accent>&gt; status: all systems nominal</li>
+              </ul>
+              <span class="boot-caret" data-bootcaret aria-hidden="true"></span>
+            </div>
+            <div class="devboard-foot" aria-hidden="true">
+              <svg class="wave" viewBox="0 0 120 24" width="96" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+                <path class="wave-path" d="M0 12 Q 7.5 2, 15 12 T 30 12 T 45 12 T 60 12 T 75 12 T 90 12 T 105 12 T 120 12"/>
+              </svg>
+              <span class="devboard-pins">GPIO2&nbsp;&middot;&nbsp;3V3&nbsp;&middot;&nbsp;GND&nbsp;&middot;&nbsp;EN</span>
+            </div>
+          </div>
+
+          <span class="float-chip float-chip-1" data-depth="18" aria-hidden="true">240&times;240 TFT</span>
+          <span class="float-chip float-chip-2" data-depth="30" aria-hidden="true">433.92 MHz</span>
+          <span class="float-chip float-chip-3" data-depth="12" aria-hidden="true">OAuth2 ✓</span>
+        </div>
+      </div>
+
+      <a class="scroll-cue" href="#projects" aria-label="Scroll to projects">
+        <span>scroll</span>
+        <span class="scroll-cue-line" aria-hidden="true"></span>
+      </a>
+    </section>
+
+    <!-- ══════════ MARQUEE ══════════ -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track" data-marquee>
+        <span>ESP32 / ESP32-C3</span><i>//</i><span>C / C++</span><i>//</i><span>FreeCAD</span><i>//</i><span>PlatformIO</span><i>//</i><span>Sub-GHz RF</span><i>//</i><span>FastLED</span><i>//</i><span>SPI / I&sup2;C / UART</span><i>//</i><span>LovyanGFX</span><i>//</i><span>RadioLib</span><i>//</i><span>OAuth 2.0</span><i>//</i><span>Spotify Web API</span><i>//</i><span>FDM 3D Printing</span><i>//</i><span>Git &amp; GitHub</span><i>//</i><span>JavaScript ES6+</span><i>//</i>
+      </div>
+    </div>
+
+    <!-- ══════════ PROJECTS ══════════ -->
+    <section class="section" id="projects" aria-labelledby="projects-title">
+      <div class="container">
+        <header class="section-head" data-reveal>
+          <p class="section-label">// 01 — selected builds</p>
+          <h2 class="section-title" id="projects-title">Projects</h2>
+          <p class="section-sub">Hardware-first builds — firmware, RF, and the enclosures they live in.</p>
         </header>
 
-        <!-- HERO -->
-        <section
-            id="hero"
-            class="hero-grid"
-            style="
-                position: relative;
-                min-height: 100vh;
-                display: flex;
-                align-items: center;
-                padding-top: 52px;
-                overflow: hidden;
-            "
-        >
-            <div class="hero-veil"></div>
-            <div
-                style="
-                    max-width: 1140px;
-                    margin: 0 auto;
-                    padding: 96px 32px 112px;
-                    position: relative;
-                    z-index: 1;
-                    width: 100%;
-                "
-            >
-                <p class="label" style="margin-bottom: 20px">
-                    SF Bay Area — Maker
-                </p>
-
-                <h1
-                    class="mono"
-                    style="
-                        font-size: clamp(1.9rem, 4.8vw, 3.4rem);
-                        font-weight: 700;
-                        line-height: 1.18;
-                        color: var(--text-1);
-                        margin-bottom: 22px;
-                        max-width: 680px;
-                    "
-                >
-                    Embedded systems,<br />3D design, and code.
-                </h1>
-
-                <p
-                    style="
-                        font-size: 0.975rem;
-                        line-height: 1.8;
-                        color: var(--text-2);
-                        max-width: 480px;
-                        margin-bottom: 40px;
-                    "
-                >
-                    Building hardware end-to-end — firmware in C/C++, enclosures
-                    in FreeCAD, and web integrations where needed.
-                </p>
-
-                <div
-                    style="
-                        display: flex;
-                        flex-wrap: wrap;
-                        gap: 12px;
-                        margin-bottom: 72px;
-                    "
-                >
-                    <a href="#projects" class="btn-primary">View Projects →</a>
-                    <a href="#contact" class="btn-ghost">Get in Touch</a>
-                </div>
-
-                <div
-                    class="stat-row"
-                    style="
-                        display: flex;
-                        align-items: center;
-                        flex-wrap: wrap;
-                        gap: 32px;
-                        padding-top: 32px;
-                        border-top: 1px solid var(--border);
-                    "
-                >
-                    <div>
-                        <p
-                            class="mono"
-                            style="
-                                font-size: 0.67rem;
-                                color: var(--text-3);
-                                margin-bottom: 6px;
-                            "
-                        >
-                            MCU
-                        </p>
-                        <p
-                            class="mono"
-                            style="
-                                font-size: 0.975rem;
-                                font-weight: 600;
-                                color: var(--text-1);
-                            "
-                        >
-                            ESP32
-                        </p>
-                    </div>
-                    <div class="div-stat"></div>
-                    <div>
-                        <p
-                            class="mono"
-                            style="
-                                font-size: 0.67rem;
-                                color: var(--text-3);
-                                margin-bottom: 6px;
-                            "
-                        >
-                            Firmware
-                        </p>
-                        <p
-                            class="mono"
-                            style="
-                                font-size: 0.975rem;
-                                font-weight: 600;
-                                color: var(--text-1);
-                            "
-                        >
-                            C / C++
-                        </p>
-                    </div>
-                    <div class="div-stat"></div>
-                    <div>
-                        <p
-                            class="mono"
-                            style="
-                                font-size: 0.67rem;
-                                color: var(--text-3);
-                                margin-bottom: 6px;
-                            "
-                        >
-                            Build
-                        </p>
-                        <p
-                            class="mono"
-                            style="
-                                font-size: 0.975rem;
-                                font-weight: 600;
-                                color: var(--text-1);
-                            "
-                        >
-                            PlatformIO
-                        </p>
-                    </div>
-                    <div class="div-stat"></div>
-                    <div>
-                        <p
-                            class="mono"
-                            style="
-                                font-size: 0.67rem;
-                                color: var(--text-3);
-                                margin-bottom: 6px;
-                            "
-                        >
-                            CAD
-                        </p>
-                        <p
-                            class="mono"
-                            style="
-                                font-size: 0.975rem;
-                                font-weight: 600;
-                                color: var(--text-1);
-                            "
-                        >
-                            FreeCAD
-                        </p>
-                    </div>
-                </div>
+        <div class="project-grid">
+          <!-- 01 · Spotify display -->
+          <article class="card project-card" data-reveal data-spotlight>
+            <div class="card-top">
+              <span class="card-index">01</span>
+              <span class="badge badge-progress"><i class="led led-amber" aria-hidden="true"></i>In progress</span>
             </div>
-        </section>
-
-        <!-- PROJECTS -->
-        <section id="projects" style="padding: 120px 0">
-            <div style="max-width: 1140px; margin: 0 auto; padding: 0 32px">
-                <div class="fade" style="margin-bottom: 56px">
-                    <p class="label" style="margin-bottom: 10px">
-                        // selected builds
-                    </p>
-                    <h2
-                        class="mono"
-                        style="
-                            font-size: clamp(1.5rem, 3vw, 2.1rem);
-                            font-weight: 700;
-                            color: var(--text-1);
-                        "
-                    >
-                        Projects
-                    </h2>
-                </div>
-
-                <div style="display: grid; gap: 20px">
-                    <!-- Spotify Display -->
-                    <div class="card fade" style="padding: 36px 40px">
-                        <div
-                            class="spotify-cols"
-                            style="
-                                display: grid;
-                                grid-template-columns: 1fr 200px;
-                                gap: 32px;
-                                align-items: start;
-                            "
-                        >
-                            <div>
-                                <div
-                                    style="
-                                        display: flex;
-                                        align-items: center;
-                                        gap: 10px;
-                                        flex-wrap: wrap;
-                                        margin-bottom: 16px;
-                                    "
-                                >
-                                    <h3
-                                        class="mono"
-                                        style="
-                                            font-size: 1.05rem;
-                                            font-weight: 700;
-                                            color: var(--text-1);
-                                        "
-                                    >
-                                        Spotify Album Art Display
-                                    </h3>
-                                    <span class="badge-wip">In Progress</span>
-                                </div>
-                                <p
-                                    style="
-                                        font-size: 0.875rem;
-                                        line-height: 1.8;
-                                        color: var(--text-2);
-                                        margin-bottom: 20px;
-                                    "
-                                >
-                                    ESP32-D that fetches the current Spotify
-                                    track over Wi-Fi and renders album art on a
-                                    240&times;240 round GC9A01 SPI display.
-                                    Handles OAuth2 token refresh and decodes
-                                    JPEG on-device via TJpg_Decoder and
-                                    LovyanGFX. Firmware in progress — physical
-                                    build and enclosure are next.
-                                </p>
-                                <div
-                                    style="
-                                        display: flex;
-                                        flex-wrap: wrap;
-                                        gap: 5px;
-                                    "
-                                >
-                                    <span class="tag">ESP32-D</span>
-                                    <span class="tag">GC9A01</span>
-                                    <span class="tag">SPI</span>
-                                    <span class="tag">LovyanGFX</span>
-                                    <span class="tag">TJpg_Decoder</span>
-                                    <span class="tag">ArduinoJson</span>
-                                    <span class="tag">Spotify API</span>
-                                    <span class="tag">OAuth2</span>
-                                    <span class="tag">C++</span>
-                                </div>
-                            </div>
-                            <div
-                                class="vis spotify-vis"
-                                style="height: 200px; padding: 24px"
-                            >
-                                <div
-                                    style="
-                                        width: 100px;
-                                        height: 100px;
-                                        border-radius: 50%;
-                                        background: var(--bg);
-                                        border: 2px solid var(--border);
-                                        display: flex;
-                                        align-items: center;
-                                        justify-content: center;
-                                    "
-                                >
-                                    <div
-                                        style="
-                                            width: 78px;
-                                            height: 78px;
-                                            border-radius: 50%;
-                                            border: 1px dashed var(--border-hi);
-                                            display: flex;
-                                            align-items: center;
-                                            justify-content: center;
-                                        "
-                                    >
-                                        <svg
-                                            width="18"
-                                            height="18"
-                                            viewBox="0 0 24 24"
-                                            fill="none"
-                                            stroke="var(--text-3)"
-                                            stroke-width="1.4"
-                                            stroke-linecap="round"
-                                            stroke-linejoin="round"
-                                        >
-                                            <path
-                                                d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"
-                                            />
-                                            <circle cx="12" cy="13" r="4" />
-                                        </svg>
-                                    </div>
-                                </div>
-                                <p>GC9A01 &middot; photo pending</p>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Two-col: Flipper + LED -->
-                    <div
-                        class="two-col"
-                        style="
-                            display: grid;
-                            grid-template-columns: 1fr 1fr;
-                            gap: 20px;
-                        "
-                    >
-                        <!-- Flipper32 -->
-                        <div class="card fade" style="padding: 32px">
-                            <div
-                                class="vis"
-                                style="
-                                    height: 132px;
-                                    margin-bottom: 24px;
-                                    padding: 16px;
-                                "
-                            >
-                                <div
-                                    class="mono"
-                                    style="
-                                        font-size: 0.66rem;
-                                        line-height: 2.1;
-                                        color: var(--text-3);
-                                        text-align: left;
-                                        width: 100%;
-                                    "
-                                >
-                                    ESP32 Flipper32 v0.1<br />
-                                    Booting...<br />
-                                    &gt; IR Tools<br />
-                                    &gt; Sub-GHz &nbsp;433.92 MHz
-                                </div>
-                            </div>
-                            <div
-                                style="
-                                    display: flex;
-                                    align-items: center;
-                                    gap: 10px;
-                                    margin-bottom: 12px;
-                                "
-                            >
-                                <h3
-                                    class="mono"
-                                    style="
-                                        font-size: 1rem;
-                                        font-weight: 700;
-                                        color: var(--text-1);
-                                    "
-                                >
-                                    ESP32 Multi-Tool
-                                </h3>
-                                <span class="badge-wip">In Progress</span>
-                            </div>
-                            <p
-                                style="
-                                    font-size: 0.85rem;
-                                    line-height: 1.8;
-                                    color: var(--text-2);
-                                    margin-bottom: 20px;
-                                "
-                            >
-                                Flipper Zero-inspired ESP32 device. 16&times;2
-                                I&sup2;C LCD with a 4-button debounced menu,
-                                CC1101 Sub-GHz transceiver (315&ndash;915 MHz)
-                                with live RSSI, and an IR receiver. Compile-time
-                                flags make each module optional.
-                            </p>
-                            <div
-                                style="display: flex; flex-wrap: wrap; gap: 5px"
-                            >
-                                <span class="tag">ESP32</span>
-                                <span class="tag">CC1101</span>
-                                <span class="tag">Sub-GHz</span>
-                                <span class="tag">IR</span>
-                                <span class="tag">I²C LCD</span>
-                                <span class="tag">RadioLib</span>
-                                <span class="tag">C++</span>
-                            </div>
-                        </div>
-
-                        <!-- WS2812B LED -->
-                        <div class="card fade" style="padding: 32px">
-                            <div
-                                class="vis"
-                                style="
-                                    height: 132px;
-                                    margin-bottom: 24px;
-                                    padding: 16px;
-                                "
-                            >
-                                <div
-                                    style="
-                                        display: flex;
-                                        gap: 6px;
-                                        justify-content: center;
-                                        align-items: center;
-                                        margin-bottom: 10px;
-                                    "
-                                >
-                                    <div
-                                        class="led"
-                                        style="
-                                            width: 15px;
-                                            height: 15px;
-                                            border-radius: 50%;
-                                        "
-                                    ></div>
-                                    <div
-                                        style="
-                                            width: 15px;
-                                            height: 15px;
-                                            border-radius: 50%;
-                                            background: var(--bg-card);
-                                            border: 1px solid var(--border);
-                                        "
-                                    ></div>
-                                    <div
-                                        style="
-                                            width: 15px;
-                                            height: 15px;
-                                            border-radius: 50%;
-                                            background: var(--bg-card);
-                                            border: 1px solid var(--border);
-                                        "
-                                    ></div>
-                                    <div
-                                        style="
-                                            width: 15px;
-                                            height: 15px;
-                                            border-radius: 50%;
-                                            background: var(--bg-card);
-                                            border: 1px solid var(--border);
-                                        "
-                                    ></div>
-                                    <div
-                                        style="
-                                            width: 15px;
-                                            height: 15px;
-                                            border-radius: 50%;
-                                            background: var(--bg-card);
-                                            border: 1px solid var(--border);
-                                        "
-                                    ></div>
-                                    <div
-                                        style="
-                                            width: 15px;
-                                            height: 15px;
-                                            border-radius: 50%;
-                                            background: var(--bg-card);
-                                            border: 1px solid var(--border);
-                                        "
-                                    ></div>
-                                    <div
-                                        style="
-                                            width: 15px;
-                                            height: 15px;
-                                            border-radius: 50%;
-                                            background: var(--bg-card);
-                                            border: 1px solid var(--border);
-                                        "
-                                    ></div>
-                                    <div
-                                        style="
-                                            width: 15px;
-                                            height: 15px;
-                                            border-radius: 50%;
-                                            background: var(--bg-card);
-                                            border: 1px solid var(--border);
-                                        "
-                                    ></div>
-                                </div>
-                                <p>WS2812B &middot; 8 LEDs &middot; GPIO2</p>
-                            </div>
-                            <h3
-                                class="mono"
-                                style="
-                                    font-size: 1rem;
-                                    font-weight: 700;
-                                    color: var(--text-1);
-                                    margin-bottom: 12px;
-                                "
-                            >
-                                WS2812B LED Strip
-                            </h3>
-                            <p
-                                style="
-                                    font-size: 0.85rem;
-                                    line-height: 1.8;
-                                    color: var(--text-2);
-                                    margin-bottom: 20px;
-                                "
-                            >
-                                WS2812B strip on GPIO2 via FastLED in C. Covers
-                                GRB channel ordering, PWM brightness control,
-                                and a clean PlatformIO project layout.
-                            </p>
-                            <div
-                                style="display: flex; flex-wrap: wrap; gap: 5px"
-                            >
-                                <span class="tag">ESP32</span>
-                                <span class="tag">WS2812B</span>
-                                <span class="tag">FastLED</span>
-                                <span class="tag">GRB</span>
-                                <span class="tag">C</span>
-                                <span class="tag">PlatformIO</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- FreeCAD -->
-                    <div class="card fade" style="padding: 36px 40px">
-                        <div
-                            class="freecad-cols"
-                            style="
-                                display: grid;
-                                grid-template-columns: 1fr 180px;
-                                gap: 32px;
-                                align-items: start;
-                            "
-                        >
-                            <div>
-                                <h3
-                                    class="mono"
-                                    style="
-                                        font-size: 1rem;
-                                        font-weight: 700;
-                                        color: var(--text-1);
-                                        margin-bottom: 12px;
-                                    "
-                                >
-                                    CAD Design &amp; 3D Printing
-                                </h3>
-                                <p
-                                    style="
-                                        font-size: 0.875rem;
-                                        line-height: 1.8;
-                                        color: var(--text-2);
-                                        margin-bottom: 20px;
-                                    "
-                                >
-                                    Parametric enclosures in FreeCAD for
-                                    embedded builds. Currently modeling a
-                                    housing for the GC9A01 round display. Parts
-                                    export to STL for FDM printing.
-                                </p>
-                                <div
-                                    style="
-                                        display: flex;
-                                        flex-wrap: wrap;
-                                        gap: 5px;
-                                    "
-                                >
-                                    <span class="tag">FreeCAD</span>
-                                    <span class="tag">Parametric CAD</span>
-                                    <span class="tag">FDM</span>
-                                    <span class="tag">STL</span>
-                                </div>
-                            </div>
-                            <div
-                                class="vis"
-                                style="height: 140px; padding: 20px"
-                            >
-                                <svg
-                                    width="32"
-                                    height="32"
-                                    viewBox="0 0 24 24"
-                                    fill="none"
-                                    stroke="var(--border-hi)"
-                                    stroke-width="1.2"
-                                >
-                                    <path d="M12 2L2 7l10 5 10-5-10-5z" />
-                                    <path d="M2 17l10 5 10-5" />
-                                    <path d="M2 12l10 5 10-5" />
-                                </svg>
-                                <p>FreeCAD &middot; STL &middot; FDM</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+            <h3 class="card-title">Spotify Album Art Display</h3>
+            <p class="card-text">
+              An ESP32-D that pulls the currently playing track from Spotify and renders
+              album art on a 240&times;240 round GC9A01 display. Handles OAuth2 token
+              refresh on-device and decodes JPEGs with TJpg_Decoder + LovyanGFX.
+              Firmware runs — the physical build and custom enclosure are next.
+            </p>
+            <ul class="tag-list" aria-label="Technologies">
+              <li>ESP32-D</li><li>GC9A01</li><li>SPI</li><li>LovyanGFX</li><li>TJpg_Decoder</li><li>ArduinoJson</li><li>Spotify API</li><li>OAuth2</li><li>C++</li>
+            </ul>
+            <div class="card-visual" aria-hidden="true">
+              <div class="lcd-round">
+                <div class="lcd-round-art"></div>
+                <div class="lcd-round-ring"></div>
+              </div>
+              <div class="now-playing">
+                <span class="now-playing-dot"></span>
+                <span class="now-playing-label">now playing — track_title.mp3</span>
+              </div>
+              <div class="progress"><span class="progress-bar"></span></div>
             </div>
-        </section>
+          </article>
 
-        <!-- TECH STACK -->
-        <section
-            id="stack"
-            style="padding: 120px 0; background: var(--bg-surface)"
-        >
-            <div style="max-width: 1140px; margin: 0 auto; padding: 0 32px">
-                <div class="fade" style="margin-bottom: 56px">
-                    <p class="label" style="margin-bottom: 10px">
-                        // technologies &amp; tools
-                    </p>
-                    <h2
-                        class="mono"
-                        style="
-                            font-size: clamp(1.5rem, 3vw, 2.1rem);
-                            font-weight: 700;
-                            color: var(--text-1);
-                        "
-                    >
-                        Tech Stack
-                    </h2>
-                </div>
-
-                <div
-                    class="stack-cols"
-                    style="
-                        display: grid;
-                        grid-template-columns: repeat(3, 1fr);
-                        gap: 20px;
-                    "
-                >
-                    <div class="card fade" style="padding: 28px">
-                        <p class="cat-label">Hardware &amp; Firmware</p>
-                        <div style="display: flex; flex-wrap: wrap; gap: 7px">
-                            <span class="skill-pill">ESP32 / ESP32-C3</span>
-                            <span class="skill-pill">SPI / I²C / UART</span>
-                            <span class="skill-pill">TFT &amp; LED Display Drivers</span>
-                            <span class="skill-pill">Sub-GHz RF (CC1101)</span>
-                            <span class="skill-pill">Circuit Design &amp; Prototyping</span>
-                        </div>
-                    </div>
-
-                    <div class="card fade" style="padding: 28px">
-                        <p class="cat-label">Software Engineering</p>
-                        <div style="display: flex; flex-wrap: wrap; gap: 7px">
-                            <span class="skill-pill">C / C++ (Embedded)</span>
-                            <span class="skill-pill">JavaScript (ES6+)</span>
-                            <span class="skill-pill">HTML5 / CSS3</span>
-                            <span class="skill-pill">Spotify Web API</span>
-                            <span class="skill-pill">OAuth 2.0</span>
-                            <span class="skill-pill">Async JSON Parsing</span>
-                        </div>
-                    </div>
-
-                    <div class="card fade" style="padding: 28px">
-                        <p class="cat-label">Tools &amp; Environments</p>
-                        <div style="display: flex; flex-wrap: wrap; gap: 7px">
-                            <span class="skill-pill">PlatformIO</span>
-                            <span class="skill-pill">Parametric CAD (FreeCAD)</span>
-                            <span class="skill-pill">Additive Manufacturing</span>
-                            <span class="skill-pill">Git &amp; GitHub</span>
-                            <span class="skill-pill">Windows</span>
-                        </div>
-                    </div>
-                </div>
+          <!-- 02 · Multi-tool -->
+          <article class="card project-card" data-reveal data-spotlight>
+            <div class="card-top">
+              <span class="card-index">02</span>
+              <span class="badge badge-progress"><i class="led led-amber" aria-hidden="true"></i>In progress</span>
             </div>
-        </section>
-
-        <!-- ABOUT -->
-        <section id="about" style="padding: 120px 0">
-            <div style="max-width: 1140px; margin: 0 auto; padding: 0 32px">
-                <div class="fade" style="margin-bottom: 56px">
-                    <p class="label" style="margin-bottom: 10px">
-                        // background
-                    </p>
-                    <h2
-                        class="mono"
-                        style="
-                            font-size: clamp(1.5rem, 3vw, 2.1rem);
-                            font-weight: 700;
-                            color: var(--text-1);
-                        "
-                    >
-                        About
-                    </h2>
-                </div>
-
-                <div
-                    class="about-cols"
-                    style="
-                        display: grid;
-                        grid-template-columns: 2fr 1fr;
-                        gap: 20px;
-                    "
-                >
-                    <div class="card fade" style="padding: 36px">
-                        <p
-                            style="
-                                font-size: 0.925rem;
-                                line-height: 1.85;
-                                color: var(--text-2);
-                                margin-bottom: 18px;
-                            "
-                        >
-                            Maker and developer building at the intersection of
-                            embedded systems, firmware, and frontend. I work
-                            hardware-first — pick a microcontroller, wire it up,
-                            write the firmware, then handle the software side as
-                            the project requires.
-                        </p>
-                        <p
-                            style="
-                                font-size: 0.925rem;
-                                line-height: 1.85;
-                                color: var(--text-2);
-                                margin-bottom: 18px;
-                            "
-                        >
-                            Day-to-day: ESP32 with PlatformIO and the Arduino
-                            framework in C/C++ on Windows, editing in Zed or VS
-                            Code. Enclosures go in FreeCAD.
-                        </p>
-                        <p
-                            style="
-                                font-size: 0.925rem;
-                                line-height: 1.85;
-                                color: var(--text-2);
-                            "
-                        >
-                            Open to robotics clubs, engineering internships, and
-                            open-source hardware projects.
-                        </p>
-                    </div>
-
-                    <div class="card fade" style="padding: 28px">
-                        <p
-                            class="mono"
-                            style="
-                                font-size: 0.63rem;
-                                color: var(--text-3);
-                                letter-spacing: 0.12em;
-                                text-transform: uppercase;
-                                margin-bottom: 18px;
-                            "
-                        >
-                            Outside of builds
-                        </p>
-                        <div class="int-row">
-                            <span
-                                style="
-                                    font-size: 1rem;
-                                    flex-shrink: 0;
-                                    width: 22px;
-                                    text-align: center;
-                                "
-                                >🚵</span
-                            >
-                            <div>
-                                <p
-                                    style="
-                                        font-size: 0.875rem;
-                                        color: var(--text-1);
-                                        font-weight: 500;
-                                    "
-                                >
-                                    Mountain Biking
-                                </p>
-                                <p
-                                    style="
-                                        font-size: 0.74rem;
-                                        color: var(--text-3);
-                                        margin-top: 2px;
-                                    "
-                                >
-                                    Bay Area trails
-                                </p>
-                            </div>
-                        </div>
-                        <div class="int-row">
-                            <span
-                                style="
-                                    font-size: 1rem;
-                                    flex-shrink: 0;
-                                    width: 22px;
-                                    text-align: center;
-                                "
-                                >🎸</span
-                            >
-                            <div>
-                                <p
-                                    style="
-                                        font-size: 0.875rem;
-                                        color: var(--text-1);
-                                        font-weight: 500;
-                                    "
-                                >
-                                    Guitar
-                                </p>
-                                <p
-                                    style="
-                                        font-size: 0.74rem;
-                                        color: var(--text-3);
-                                        margin-top: 2px;
-                                    "
-                                >
-                                    Acoustic &amp; electric
-                                </p>
-                            </div>
-                        </div>
-                        <div class="int-row">
-                            <span
-                                style="
-                                    font-size: 1rem;
-                                    flex-shrink: 0;
-                                    width: 22px;
-                                    text-align: center;
-                                "
-                                >🎬</span
-                            >
-                            <div>
-                                <p
-                                    style="
-                                        font-size: 0.875rem;
-                                        color: var(--text-1);
-                                        font-weight: 500;
-                                    "
-                                >
-                                    Video Editing
-                                </p>
-                                <p
-                                    style="
-                                        font-size: 0.74rem;
-                                        color: var(--text-3);
-                                        margin-top: 2px;
-                                    "
-                                >
-                                    Bikes, builds, projects
-                                </p>
-                            </div>
-                        </div>
-                        <div class="int-row">
-                            <span
-                                style="
-                                    font-size: 1rem;
-                                    flex-shrink: 0;
-                                    width: 22px;
-                                    text-align: center;
-                                "
-                                >🖥️</span
-                            >
-                            <div>
-                                <p
-                                    style="
-                                        font-size: 0.875rem;
-                                        color: var(--text-1);
-                                        font-weight: 500;
-                                    "
-                                >
-                                    PC Hardware
-                                </p>
-                                <p
-                                    style="
-                                        font-size: 0.74rem;
-                                        color: var(--text-3);
-                                        margin-top: 2px;
-                                    "
-                                >
-                                    Building &amp; tweaking
-                                </p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+            <h3 class="card-title">ESP32 Multi-Tool</h3>
+            <p class="card-text">
+              A Flipper Zero&ndash;inspired multitool built on ESP32. A 16&times;2 I&sup2;C LCD
+              with a debounced four-button menu, a CC1101 Sub-GHz transceiver
+              (315&ndash;915&nbsp;MHz) with live RSSI readout, and IR receive.
+              Compile-time flags make every module optional.
+            </p>
+            <ul class="tag-list" aria-label="Technologies">
+              <li>ESP32</li><li>CC1101</li><li>Sub-GHz</li><li>IR</li><li>I&sup2;C LCD</li><li>RadioLib</li><li>C++</li>
+            </ul>
+            <div class="card-visual" aria-hidden="true">
+              <div class="lcd-flat">
+                <p class="lcd-line">&gt; IR TOOLS</p>
+                <p class="lcd-line">&gt; SUB-GHZ&nbsp;&nbsp;433.92 MHz</p>
+              </div>
+              <div class="rssi">
+                <span class="rssi-label">RSSI</span>
+                <span class="rssi-bars"><i style="--h:35%"></i><i style="--h:55%"></i><i style="--h:75%"></i><i style="--h:60%"></i><i style="--h:90%"></i></span>
+              </div>
             </div>
-        </section>
+          </article>
 
-        <!-- CONTACT -->
-        <section
-            id="contact"
-            style="padding: 120px 0; border-top: 1px solid var(--border)"
-        >
-            <div style="max-width: 1140px; margin: 0 auto; padding: 0 32px">
-                <div class="fade" style="max-width: 480px">
-                    <p class="label" style="margin-bottom: 10px">
-                        // get in touch
-                    </p>
-                    <h2
-                        class="mono"
-                        style="
-                            font-size: clamp(1.5rem, 3vw, 2.1rem);
-                            font-weight: 700;
-                            color: var(--text-1);
-                            margin-bottom: 16px;
-                        "
-                    >
-                        Let's talk.
-                    </h2>
-                    <p
-                        style="
-                            font-size: 0.925rem;
-                            line-height: 1.8;
-                            color: var(--text-2);
-                            margin-bottom: 32px;
-                        "
-                    >
-                        Open to internships, robotics teams, and hardware
-                        open-source projects.
-                    </p>
-                    <div style="display: flex; flex-wrap: wrap; gap: 12px">
-                        <a
-                            href="https://github.com/skornuta"
-                            target="_blank"
-                            rel="noopener"
-                            class="btn-primary"
-                        >
-                            <svg
-                                width="14"
-                                height="14"
-                                viewBox="0 0 24 24"
-                                fill="currentColor"
-                            >
-                                <path
-                                    d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0 1 12 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"
-                                />
-                            </svg>
-                            github.com/skornuta
-                        </a>
-                        <a
-                            href="mailto:kornutastanislaw@gmail.com"
-                            class="btn-ghost"
-                        >
-                            <svg
-                                width="14"
-                                height="14"
-                                viewBox="0 0 24 24"
-                                fill="none"
-                                stroke="currentColor"
-                                stroke-width="1.8"
-                            >
-                                <path
-                                    d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"
-                                />
-                                <polyline points="22,6 12,13 2,6" />
-                            </svg>
-                            Email
-                        </a>
-                    </div>
-                </div>
+          <!-- 03 · LED strip -->
+          <article class="card project-card" data-reveal data-spotlight>
+            <div class="card-top">
+              <span class="card-index">03</span>
+              <span class="badge badge-done"><i class="led led-green" aria-hidden="true"></i>Complete</span>
             </div>
-        </section>
-
-        <!-- FOOTER -->
-        <footer style="border-top: 1px solid var(--border); padding: 24px 0">
-            <div
-                style="
-                    max-width: 1140px;
-                    margin: 0 auto;
-                    padding: 0 32px;
-                    display: flex;
-                    align-items: center;
-                    justify-content: space-between;
-                    flex-wrap: wrap;
-                    gap: 8px;
-                "
-            >
-                <span
-                    class="mono"
-                    style="font-size: 0.7rem; color: var(--text-3)"
-                    >© 2026 Stas Kornuta</span
-                >
-                <a
-                    href="https://github.com/skornuta"
-                    target="_blank"
-                    rel="noopener"
-                    class="footer-link"
-                    >github.com/skornuta</
-                >
+            <h3 class="card-title">WS2812B LED Strip</h3>
+            <p class="card-text">
+              Addressable LED control from first principles — GRB channel ordering,
+              PWM brightness, and a clean PlatformIO project layout, driving a
+              WS2812B strip from GPIO2 with FastLED in C.
+            </p>
+            <ul class="tag-list" aria-label="Technologies">
+              <li>ESP32</li><li>WS2812B</li><li>FastLED</li><li>GRB</li><li>C</li><li>PlatformIO</li>
+            </ul>
+            <div class="card-visual" aria-hidden="true">
+              <div class="led-strip">
+                <i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i><i style="--i:5"></i><i style="--i:6"></i><i style="--i:7"></i>
+              </div>
+              <span class="visual-caption">WS2812B &middot; 8 LEDs &middot; GPIO2</span>
             </div>
-        </footer>
+          </article>
 
-        <script>
-            const io = new IntersectionObserver(
-                (es) =>
-                    es.forEach((e) => {
-                        if (e.isIntersecting) e.target.classList.add("on");
-                    }),
-                { threshold: 0.07, rootMargin: "0px 0px -28px 0px" },
-            );
-            document.querySelectorAll(".fade").forEach((el) => io.observe(el));
-        </script>
-    </body>
+          <!-- 04 · CAD -->
+          <article class="card project-card" data-reveal data-spotlight>
+            <div class="card-top">
+              <span class="card-index">04</span>
+              <span class="badge badge-done"><i class="led led-green" aria-hidden="true"></i>Ongoing</span>
+            </div>
+            <h3 class="card-title">CAD Design &amp; 3D Printing</h3>
+            <p class="card-text">
+              Parametric enclosures in FreeCAD for every embedded build — currently
+              modeling a housing for the round GC9A01 display. Parts export to
+              STL for FDM printing.
+            </p>
+            <ul class="tag-list" aria-label="Technologies">
+              <li>FreeCAD</li><li>Parametric CAD</li><li>FDM</li><li>STL</li>
+            </ul>
+            <div class="card-visual" aria-hidden="true">
+              <svg class="cad-iso" viewBox="0 0 200 120" fill="none" stroke="currentColor" stroke-width="1.2">
+                <!-- enclosure wireframe, isometric -->
+                <g class="cad-solid">
+                  <path d="M60 30 L140 30 L170 48 L90 48 Z"/>
+                  <path d="M90 48 L170 48 L170 88 L90 88 Z"/>
+                  <path d="M60 30 L90 48 L90 88 L60 70 Z"/>
+                  <circle cx="130" cy="68" r="14" stroke-dasharray="3 4"/>
+                  <circle cx="130" cy="68" r="7"/>
+                </g>
+                <g class="cad-dims" stroke-dasharray="2 4">
+                  <path d="M60 22 L140 22"/>
+                  <path d="M60 18 L60 26 M140 18 L140 26"/>
+                  <path d="M180 48 L180 88"/>
+                  <path d="M176 48 L184 48 M176 88 L184 88"/>
+                </g>
+              </svg>
+              <span class="visual-caption">FreeCAD &middot; STL &middot; FDM</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════ STACK ══════════ -->
+    <section class="section" id="stack" aria-labelledby="stack-title">
+      <div class="container">
+        <header class="section-head" data-reveal>
+          <p class="section-label">// 02 — technologies &amp; tools</p>
+          <h2 class="section-title" id="stack-title">Tech stack</h2>
+          <p class="section-sub">The bench setup — silicon, software, and the tools that tie them together.</p>
+        </header>
+
+        <div class="bento">
+          <article class="card bento-card" data-reveal data-spotlight>
+            <div class="bento-head">
+              <span class="bento-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M9 3v4M15 3v4M9 17v4M15 17v4M3 9h4M3 15h4M17 9h4M17 15h4"/></svg>
+              </span>
+              <h3>Hardware &amp; Firmware</h3>
+            </div>
+            <ul class="spec-list">
+              <li>ESP32 / ESP32-C3</li>
+              <li>SPI / I&sup2;C / UART</li>
+              <li>TFT &amp; LED display drivers</li>
+              <li>Sub-GHz RF (CC1101)</li>
+              <li>Circuit design &amp; prototyping</li>
+            </ul>
+          </article>
+
+          <article class="card bento-card" data-reveal data-spotlight>
+            <div class="bento-head">
+              <span class="bento-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m8 8-4 4 4 4M16 8l4 4-4 4M13 5l-2 14"/></svg>
+              </span>
+              <h3>Software Engineering</h3>
+            </div>
+            <ul class="spec-list">
+              <li>C / C++ (embedded)</li>
+              <li>JavaScript (ES6+)</li>
+              <li>HTML5 / CSS3</li>
+              <li>Spotify Web API</li>
+              <li>OAuth 2.0</li>
+              <li>Async JSON parsing</li>
+            </ul>
+          </article>
+
+          <article class="card bento-card" data-reveal data-spotlight>
+            <div class="bento-head">
+              <span class="bento-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4L14.5 12 12 9.5l2.7-3.2Z"/></svg>
+              </span>
+              <h3>Tools &amp; Environments</h3>
+            </div>
+            <ul class="spec-list">
+              <li>PlatformIO</li>
+              <li>FreeCAD (parametric)</li>
+              <li>Additive manufacturing</li>
+              <li>Git &amp; GitHub</li>
+              <li>Zed / VS Code on Windows</li>
+            </ul>
+          </article>
+
+          <article class="card bento-card bento-wide" data-reveal data-spotlight>
+            <div class="bento-head">
+              <span class="bento-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5 5-2Z"/></svg>
+              </span>
+              <h3>Currently exploring</h3>
+            </div>
+            <p class="bento-text">
+              Physical build &amp; enclosure for the GC9A01 display — and looking
+              toward robotics as the next frontier.
+            </p>
+            <ul class="tag-list" aria-label="Exploration topics">
+              <li>Enclosure design</li><li>Hardware assembly</li><li>Robotics</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════ ABOUT ══════════ -->
+    <section class="section" id="about" aria-labelledby="about-title">
+      <div class="container">
+        <header class="section-head" data-reveal>
+          <p class="section-label">// 03 — background</p>
+          <h2 class="section-title" id="about-title">About</h2>
+        </header>
+
+        <div class="about-grid">
+          <div class="about-copy" data-reveal>
+            <p>
+              I&rsquo;m a maker and developer working where embedded systems, firmware,
+              and the frontend meet. My process is hardware-first: pick a
+              microcontroller, wire it up, write the firmware, then build whatever
+              software the project demands.
+            </p>
+            <p>
+              Day to day, that&rsquo;s ESP32 on PlatformIO with the Arduino framework in
+              C/C++, editing in Zed or VS&nbsp;Code — with enclosures modeled in
+              FreeCAD and printed on the bench.
+            </p>
+            <p class="about-callout">
+              <span class="led led-green" aria-hidden="true"></span>
+              Open to robotics clubs, engineering internships, and open-source hardware projects.
+            </p>
+          </div>
+
+          <div class="hobby-grid" data-reveal>
+            <h3 class="hobby-title">// outside of builds</h3>
+            <div class="hobby-cards">
+              <div class="hobby-card">
+                <span class="hobby-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="5.5" cy="17" r="3.2"/><circle cx="18.5" cy="17" r="3.2"/><path d="M5.5 17 9 9h6l3.5 8M9 9 7.5 5.5H10M12.5 17 9 9"/></svg>
+                </span>
+                <div><h4>Mountain Biking</h4><p>Bay Area trails</p></div>
+              </div>
+              <div class="hobby-card">
+                <span class="hobby-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="16" r="4"/><path d="M11 13 20 4M18 3l3 3M16.5 6.5l1.5 1.5"/></svg>
+                </span>
+                <div><h4>Guitar</h4><p>Acoustic &amp; electric</p></div>
+              </div>
+              <div class="hobby-card">
+                <span class="hobby-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="9" width="18" height="11" rx="2"/><path d="M3 9l2-5 14 2-2 3M7.5 4.6 9 8M12 5.3 13.5 8.5"/><path d="m10.5 13 4.5 2.5-4.5 2.5v-5Z" fill="currentColor" stroke="none"/></svg>
+                </span>
+                <div><h4>Video Editing</h4><p>Bikes, builds, projects</p></div>
+              </div>
+              <div class="hobby-card">
+                <span class="hobby-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M9 20h6M12 16v4"/><circle cx="17.5" cy="7.5" r="0.6" fill="currentColor"/></svg>
+                </span>
+                <div><h4>PC Hardware</h4><p>Building &amp; tweaking</p></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════ CONTACT ══════════ -->
+    <section class="section contact" id="contact" aria-labelledby="contact-title">
+      <div class="container contact-inner">
+        <p class="section-label" data-reveal>// 04 — get in touch</p>
+        <h2 class="contact-title" id="contact-title" data-reveal>
+          Let&rsquo;s build<br /><em>something real.</em>
+        </h2>
+        <p class="contact-sub" data-reveal>
+          Open to internships, robotics teams, and open-source hardware.
+          If you&rsquo;re building something real, my inbox is open.
+        </p>
+        <div class="contact-ctas" data-reveal>
+          <a class="btn btn-primary btn-lg magnetic" href="mailto:kornutastanislaw@gmail.com">
+            kornutastanislaw@gmail.com
+          </a>
+          <a class="btn btn-ghost btn-lg magnetic" href="https://github.com/skornuta" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55v-2.15c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.69 1.25 3.35.96.1-.75.4-1.25.73-1.54-2.55-.29-5.23-1.28-5.23-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.58.23 2.75.11 3.04.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.25 5.67.41.35.78 1.05.78 2.13v3.16c0 .31.21.67.8.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+            github.com/skornuta
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ══════════ FOOTER ══════════ -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="footer-copy">&copy; <span data-year>2026</span> Stas Kornuta</p>
+      <p class="footer-note" aria-hidden="true">// designed &amp; built end-to-end — SF Bay Area</p>
+      <a class="footer-top" href="#top">Back to top <span aria-hidden="true">&uarr;</span></a>
+    </div>
+  </footer>
+
+  <noscript>
+    <style>
+      [data-reveal] { opacity: 1 !important; transform: none !important; }
+      .boot-log li { opacity: 1 !important; }
+      .cursor-glow, .scroll-cue-line { display: none !important; }
+    </style>
+  </noscript>
+  <script src="script.js" defer></script>
+</body>
 </html>
