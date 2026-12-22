@@ -3,22 +3,22 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>Stas Kornuta — Systems &amp; AI</title>
+    <title>Stas Kornuta — Geometry Web &amp; iOS</title>
     <meta
       name="description"
-      content="Stas Kornuta, a developer in the San Francisco Bay Area working with AI, learning iOS development and exploring vulnerability research."
+      content="Stas Kornuta, a developer in the San Francisco Bay Area who built Geometry Web and is starting out in iOS development and vulnerability research."
     />
     <link rel="canonical" href="https://skornuta.dev/" />
     <link rel="icon" href="favicon.svg" />
     <link rel="apple-touch-icon" href="icon-180.png" />
     <link rel="manifest" href="site.webmanifest" />
     <meta name="theme-color" content="#09090b" />
-    <meta property="og:title" content="Stas Kornuta — Systems &amp; AI" />
+    <meta property="og:title" content="Stas Kornuta — Geometry Web &amp; iOS" />
     <meta
       property="og:description"
-      content="GTA VI emulation, browser graphics and AI projects by Stas Kornuta."
+      content="Creator of Geometry Web. Starting out in iOS development and vulnerability research in the jailbreak community."
     />
-    <meta property="og:image" content="https://skornuta.dev/og-image.png?v=3" />
+    <meta property="og:image" content="https://skornuta.dev/og-image.png?v=4" />
     <meta property="og:url" content="https://skornuta.dev/" />
     <meta name="twitter:card" content="summary_large_image" />
     <style>
@@ -306,7 +306,7 @@
         >sk<span>.</span></a
       >
       <nav>
-        <a href="#projects">Work</a><a href="#interests">Interests</a
+        <a href="#projects">Work</a><a href="#interests">Now</a
         ><a href="#contact">Contact</a>
       </nav>
       <a href="https://github.com/skornuta" aria-label="GitHub"
@@ -341,22 +341,64 @@
         </div>
         <h1>Stas Kornuta<span>.</span></h1>
         <p>
-          I work on AI, emulation and browser graphics. Lately I’ve been getting
-          into iOS development and the security behind Nintendo Switch 2 and iOS
-          jailbreaking.
+          I built Geometry Web, a browser port of Geometry Dash. Now I’m getting
+          started with iOS development and vulnerability research in the
+          jailbreak community.
         </p>
         <div class="buttons">
-          <a href="#projects">See my work ↓</a
-          ><a href="#contact">Get in touch ↗︎</a>
+          <a href="https://geometryweb.me/">Play Geometry Web ↗︎</a
+          ><a href="#projects">My work ↓</a>
         </div>
         <canvas aria-hidden="true"></canvas>
       </section>
       <section id="projects">
-        <h2>Selected work</h2>
+        <h2>Geometry Web</h2>
+        <article>
+          <h3>Getting the jump right</h3>
+          <p>
+            I spent close to 100 hours building an unofficial port of Geometry
+            Dash 2.2 in TypeScript and WebGL2. You can play the main levels and
+            load community levels directly in your browser.
+          </p>
+          <p>
+            The hardest part was getting the movement to feel right. I measured
+            how the player moves in the original game and used those
+            measurements to tune the physics in my engine.
+          </p>
+          <div class="buttons">
+            <a href="https://geometryweb.me/">Play online ↗︎</a
+            ><a href="https://github.com/skornuta/geometry-web-dash"
+              >Source code ↗︎</a
+            >
+          </div>
+          <details>
+            <summary>How close is the port?</summary>
+            <p>
+              The robot and UFO still move a little differently from the
+              original. Some community levels don’t load or render correctly
+              yet.
+            </p>
+          </details>
+        </article>
+      </section>
+      <section id="interests">
+        <h2>What I’m doing now</h2>
+        <p>
+          I’m learning Swift and SwiftUI by building my first iOS apps. I’m also
+          starting to learn how researchers in the jailbreak community
+          investigate and report iOS vulnerabilities.
+        </p>
+        <p>
+          I followed Nintendo Switch 2 jailbreaking a while back. These days my
+          focus is on iOS.
+        </p>
+      </section>
+      <section>
+        <h2>Past work</h2>
         <article>
           <div class="feature">
             <div>
-              <h3>Running GTA VI with less VRAM</h3>
+              <h3>VIctory · GTA VI emulation</h3>
               <p>
                 I wrote 27 patches for VIctory, an Xbox emulator. In my 4K test,
                 they freed up about 4 GB of video memory without changing what
@@ -408,37 +450,6 @@
             >
           </details>
         </article>
-        <article>
-          <h3>Rebuilding Geometry Dash for the web</h3>
-          <p>
-            A jump can look right and still feel wrong. I measured movement in
-            the original game and used that data to tune the physics in my
-            unofficial TypeScript and WebGL2 port. It runs the main levels in a
-            browser and supports online levels.
-          </p>
-          <a href="https://github.com/skornuta/geometry-web-dash"
-            >View the code ↗︎</a
-          >
-          <details>
-            <summary>What’s still in progress?</summary>
-            <p>
-              I’m fine-tuning how the robot and UFO move. Some community levels
-              also use effects that the browser renderer doesn’t handle
-              correctly yet.
-            </p>
-          </details>
-        </article>
-      </section>
-      <section id="interests">
-        <h2>What I’m exploring</h2>
-        <p>
-          AI takes up most of my project time these days. I’m also learning
-          Swift and SwiftUI to build my first iOS apps.
-        </p>
-        <p>
-          I want to understand how each platform decides which code it trusts
-          and learn how security researchers find and report vulnerabilities.
-        </p>
       </section>
       <section id="contact">
         <h2>Get in touch</h2>
