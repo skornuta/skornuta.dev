@@ -1,520 +1,463 @@
 <!doctype html>
 <html lang="en">
-<head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Stas Kornuta — Embedded Systems, 3D Design &amp; Code</title>
-
-  <!-- ── SEO ─────────────────────────────────────────────── -->
-  <meta name="description" content="Stas Kornuta is a maker in the SF Bay Area building hardware end-to-end — ESP32 firmware in C/C++, parametric enclosures in FreeCAD, and web integrations where they matter." />
-  <meta name="author" content="Stas Kornuta" />
-  <meta name="robots" content="index, follow" />
-  <meta name="theme-color" content="#07090b" />
-  <meta name="color-scheme" content="dark" />
-  <link rel="canonical" href="https://skornuta.dev/" />
-
-  <!-- ── Open Graph ──────────────────────────────────────── -->
-  <meta property="og:type" content="website" />
-  <meta property="og:site_name" content="skornuta.dev" />
-  <meta property="og:locale" content="en_US" />
-  <meta property="og:url" content="https://skornuta.dev/" />
-  <meta property="og:title" content="Stas Kornuta — Embedded Systems, 3D Design &amp; Code" />
-  <meta property="og:description" content="Maker in the SF Bay Area building hardware end-to-end — ESP32 firmware in C/C++, parametric enclosures in FreeCAD, and web integrations." />
-  <meta property="og:image" content="https://skornuta.dev/og-image.png" />
-  <meta property="og:image:width" content="1200" />
-  <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="Stas Kornuta — Embedded systems, 3D design and code" />
-
-  <!-- ── Twitter ─────────────────────────────────────────── -->
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Stas Kornuta — Embedded Systems, 3D Design &amp; Code" />
-  <meta name="twitter:description" content="Maker in the SF Bay Area building hardware end-to-end — ESP32 firmware in C/C++, parametric enclosures in FreeCAD, and web integrations." />
-  <meta name="twitter:image" content="https://skornuta.dev/og-image.png" />
-
-  <!-- ── Icons & manifest ────────────────────────────────── -->
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-  <link rel="apple-touch-icon" href="/icon-180.png" />
-  <link rel="manifest" href="/site.webmanifest" />
-
-  <!-- ── Fonts ───────────────────────────────────────────── -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
-
-  <link rel="stylesheet" href="styles.css" />
-
-  <!-- Flag JS availability before paint so reveal styles only apply with JS -->
-  <script>document.documentElement.classList.add('js');</script>
-
-  <!-- ── Structured data ─────────────────────────────────── -->
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "Person",
-    "name": "Stas Kornuta",
-    "url": "https://skornuta.dev/",
-    "email": "mailto:kornutastanislaw@gmail.com",
-    "jobTitle": "Embedded Systems Maker",
-    "address": {
-      "@type": "PostalAddress",
-      "addressLocality": "San Francisco Bay Area",
-      "addressRegion": "CA",
-      "addressCountry": "US"
-    },
-    "sameAs": ["https://github.com/skornuta"],
-    "knowsAbout": ["ESP32", "Embedded C/C++", "FreeCAD", "PlatformIO", "Sub-GHz RF", "3D Printing", "Spotify Web API"]
-  }
-  </script>
-</head>
-
-<body>
-  <a class="skip-link" href="#main">Skip to content</a>
-  <div class="scroll-progress" aria-hidden="true"></div>
-
-  <!-- Ambient background layers (decorative) -->
-  <div class="bg-fx" aria-hidden="true">
-    <div class="bg-grid"></div>
-    <div class="bg-vignette"></div>
-    <div class="bg-noise"></div>
-    <div class="cursor-glow" data-glow></div>
-  </div>
-
-  <!-- ══════════ HEADER ══════════ -->
-  <header class="site-header" data-header>
-    <nav class="nav container" aria-label="Primary">
-      <a class="brand" href="#top" aria-label="skornuta.dev — back to top">
-        skornuta<span class="brand-dot">.dev</span><span class="caret" aria-hidden="true">_</span>
-      </a>
-
-      <ul class="nav-links">
-        <li><a class="nav-link" href="#projects">Projects</a></li>
-        <li><a class="nav-link" href="#stack">Stack</a></li>
-        <li><a class="nav-link" href="#about">About</a></li>
-        <li><a class="nav-link" href="#contact">Contact</a></li>
-      </ul>
-
-      <div class="nav-actions">
-        <a class="nav-github" href="https://github.com/skornuta" target="_blank" rel="noopener noreferrer" aria-label="Stas Kornuta on GitHub">
-          <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55v-2.15c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.69 1.25 3.35.96.1-.75.4-1.25.73-1.54-2.55-.29-5.23-1.28-5.23-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.58.23 2.75.11 3.04.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.25 5.67.41.35.78 1.05.78 2.13v3.16c0 .31.21.67.8.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
-          <span>GitHub</span>
-        </a>
-        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu" data-menu-toggle>
-          <span class="menu-toggle-bar"></span>
-          <span class="menu-toggle-bar"></span>
-        </button>
-      </div>
-    </nav>
-  </header>
-
-  <!-- Mobile menu -->
-  <div class="mobile-menu" id="mobile-menu" data-menu hidden>
-    <nav aria-label="Mobile">
-      <ul class="mobile-menu-links">
-        <li><a href="#projects" data-menu-link><span class="menu-num">01</span>Projects</a></li>
-        <li><a href="#stack" data-menu-link><span class="menu-num">02</span>Stack</a></li>
-        <li><a href="#about" data-menu-link><span class="menu-num">03</span>About</a></li>
-        <li><a href="#contact" data-menu-link><span class="menu-num">04</span>Contact</a></li>
-      </ul>
-    </nav>
-    <div class="mobile-menu-foot">
-      <a href="mailto:kornutastanislaw@gmail.com">kornutastanislaw@gmail.com</a>
-      <a href="https://github.com/skornuta" target="_blank" rel="noopener noreferrer">github.com/skornuta</a>
-    </div>
-  </div>
-
-  <main id="main">
-    <!-- ══════════ HERO ══════════ -->
-    <section class="hero" id="top" aria-labelledby="hero-title">
-      <div class="container hero-inner">
-        <div class="hero-copy">
-          <p class="status-pill" data-reveal>
-            <span class="led led-green" aria-hidden="true"></span>
-            Available for internships &amp; collaborations
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Stas Kornuta — Developer &amp; maker</title>
+    <meta
+      name="description"
+      content="Stas Kornuta, a developer in the San Francisco Bay Area working with AI, learning iOS development and exploring vulnerability research."
+    />
+    <link rel="canonical" href="https://skornuta.dev/" />
+    <link rel="icon" href="favicon.svg" />
+    <link rel="apple-touch-icon" href="icon-180.png" />
+    <link rel="manifest" href="site.webmanifest" />
+    <meta name="theme-color" content="#cce6ff" />
+    <meta property="og:title" content="Stas Kornuta — Developer &amp; maker" />
+    <meta
+      property="og:description"
+      content="Machine learning, audio experiments and hardware projects from the San Francisco Bay Area."
+    />
+    <meta property="og:image" content="https://skornuta.dev/og-image.png" />
+    <meta property="og:url" content="https://skornuta.dev/" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="landscape.js"></script>
+  </head>
+  <body id="top">
+    <div class="cover">
+      <canvas aria-hidden="true"></canvas>
+      <header>
+        <a href="#top" class="logo" aria-label="Stas Kornuta home"
+          >sk<span>.</span></a
+        >
+        <nav>
+          <a href="#projects">Projects</a><a href="#about">About</a
+          ><a href="#contact">Contact</a>
+        </nav>
+        <a
+          class="github"
+          href="https://github.com/skornuta"
+          aria-label="GitHub"
+        >
+          <svg
+            viewBox="0 0 24 24"
+            width="16"
+            height="16"
+            fill="currentColor"
+            aria-hidden="true"
+            focusable="false"
+          >
+            <path
+              d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55v-2.15c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.69 1.25 3.35.96.1-.75.4-1.25.73-1.54-2.55-.29-5.23-1.28-5.23-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.58.23 2.75.11 3.04.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.25 5.67.41.35.78 1.05.78 2.13v3.16c0 .31.21.67.8.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"
+            />
+          </svg>
+          <b>GitHub ↗</b></a
+        >
+      </header>
+      <main>
+        <section class="intro">
+          <div class="location">
+            <svg
+              width="17"
+              height="17"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+            >
+              <path d="M20 10q0 5-8 12Q4 15 4 10a8 8 0 1 1 16 0Z" />
+              <circle cx="12" cy="10" r="3" /></svg
+            >San Francisco Bay Area
+          </div>
+          <h1>Stas Kornuta<span>.</span></h1>
+          <p>
+            I’m a developer working with AI and learning to build iOS apps. I’m
+            also interested in vulnerability research.
           </p>
-
-          <h1 class="hero-title" id="hero-title" data-reveal>
-            Embedded systems,<br />
-            <em>3D design</em> &amp; code.
-          </h1>
-
-          <p class="hero-lede" data-reveal>
-            I&rsquo;m Stas Kornuta — a maker in the SF&nbsp;Bay&nbsp;Area taking hardware from idea
-            to working device: firmware in C/C++, enclosures in FreeCAD, and web
-            integrations where they earn their place.
-          </p>
-
-          <div class="hero-ctas" data-reveal>
-            <a class="btn btn-primary magnetic" href="#projects">
-              View selected builds
-              <svg class="btn-arrow" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5"/></svg>
-            </a>
-            <a class="btn btn-ghost magnetic" href="#contact">Get in touch</a>
+          <div class="actions">
+            <a href="#projects">View projects <i>↓</i></a
+            ><a href="#contact">Get in touch <i>↗</i></a>
           </div>
-
-          <dl class="spec-row" data-reveal aria-label="Core toolchain">
-            <div class="spec"><dt>MCU</dt><dd>ESP32</dd></div>
-            <div class="spec"><dt>Firmware</dt><dd>C / C++</dd></div>
-            <div class="spec"><dt>Build</dt><dd>PlatformIO</dd></div>
-            <div class="spec"><dt>CAD</dt><dd>FreeCAD</dd></div>
-          </dl>
-        </div>
-
-        <div class="hero-visual" data-reveal>
-          <div class="devboard" data-tilt aria-label="Simulated dev console boot log" role="img">
-            <div class="devboard-head" aria-hidden="true">
-              <span class="devboard-title">SK-01&nbsp;//&nbsp;DEV&nbsp;CONSOLE</span>
-              <span class="devboard-leds">
-                <i class="led led-green led-blink"></i>
-                <i class="led led-amber"></i>
-                <i class="led led-dim"></i>
-              </span>
-            </div>
-            <div class="devboard-screen">
-              <ul class="boot-log" data-bootlog aria-hidden="true">
-                <li>SK-01 firmware v0.9.4 — boot</li>
-                <li>&gt; mcu: ESP32-D @ 240 MHz ...... ok</li>
-                <li>&gt; sram: 520 KB ................. ok</li>
-                <li>&gt; display: GC9A01 240x240 ..... ok</li>
-                <li>&gt; wifi: station mode .......... ok</li>
-                <li>&gt; oauth2: token refreshed ..... ok</li>
-                <li data-accent>&gt; status: all systems nominal</li>
-              </ul>
-              <span class="boot-caret" data-bootcaret aria-hidden="true"></span>
-            </div>
-            <div class="devboard-foot" aria-hidden="true">
-              <svg class="wave" viewBox="0 0 120 24" width="96" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
-                <path class="wave-path" d="M0 12 Q 7.5 2, 15 12 T 30 12 T 45 12 T 60 12 T 75 12 T 90 12 T 105 12 T 120 12"/>
-              </svg>
-              <span class="devboard-pins">GPIO2&nbsp;&middot;&nbsp;3V3&nbsp;&middot;&nbsp;GND&nbsp;&middot;&nbsp;EN</span>
-            </div>
-          </div>
-
-          <span class="float-chip float-chip-1" data-depth="18" aria-hidden="true">240&times;240 TFT</span>
-          <span class="float-chip float-chip-2" data-depth="30" aria-hidden="true">433.92 MHz</span>
-          <span class="float-chip float-chip-3" data-depth="12" aria-hidden="true">OAuth2 ✓</span>
-        </div>
-      </div>
-
-      <a class="scroll-cue" href="#projects" aria-label="Scroll to projects">
-        <span>scroll</span>
-        <span class="scroll-cue-line" aria-hidden="true"></span>
-      </a>
-    </section>
-
-    <!-- ══════════ MARQUEE ══════════ -->
-    <div class="marquee" aria-hidden="true">
-      <div class="marquee-track" data-marquee>
-        <span>ESP32 / ESP32-C3</span><i>//</i><span>C / C++</span><i>//</i><span>FreeCAD</span><i>//</i><span>PlatformIO</span><i>//</i><span>Sub-GHz RF</span><i>//</i><span>FastLED</span><i>//</i><span>SPI / I&sup2;C / UART</span><i>//</i><span>LovyanGFX</span><i>//</i><span>RadioLib</span><i>//</i><span>OAuth 2.0</span><i>//</i><span>Spotify Web API</span><i>//</i><span>FDM 3D Printing</span><i>//</i><span>Git &amp; GitHub</span><i>//</i><span>JavaScript ES6+</span><i>//</i>
-      </div>
+        </section>
+      </main>
     </div>
-
-    <!-- ══════════ PROJECTS ══════════ -->
-    <section class="section" id="projects" aria-labelledby="projects-title">
-      <div class="container">
-        <header class="section-head" data-reveal>
-          <p class="section-label">// 01 — selected builds</p>
-          <h2 class="section-title" id="projects-title">Projects</h2>
-          <p class="section-sub">Hardware-first builds — firmware, RF, and the enclosures they live in.</p>
-        </header>
-
-        <div class="project-grid">
-          <!-- 01 · Spotify display -->
-          <article class="card project-card" data-reveal data-spotlight>
-            <div class="card-top">
-              <span class="card-index">01</span>
-              <span class="badge badge-progress"><i class="led led-amber" aria-hidden="true"></i>In progress</span>
-            </div>
-            <h3 class="card-title">Spotify Album Art Display</h3>
-            <p class="card-text">
-              An ESP32-D that pulls the currently playing track from Spotify and renders
-              album art on a 240&times;240 round GC9A01 display. Handles OAuth2 token
-              refresh on-device and decodes JPEGs with TJpg_Decoder + LovyanGFX.
-              Firmware runs — the physical build and custom enclosure are next.
-            </p>
-            <ul class="tag-list" aria-label="Technologies">
-              <li>ESP32-D</li><li>GC9A01</li><li>SPI</li><li>LovyanGFX</li><li>TJpg_Decoder</li><li>ArduinoJson</li><li>Spotify API</li><li>OAuth2</li><li>C++</li>
-            </ul>
-            <div class="card-visual" aria-hidden="true">
-              <div class="lcd-round">
-                <div class="lcd-round-art"></div>
-                <div class="lcd-round-ring"></div>
-              </div>
-              <div class="now-playing">
-                <span class="now-playing-dot"></span>
-                <span class="now-playing-label">now playing — track_title.mp3</span>
-              </div>
-              <div class="progress"><span class="progress-bar"></span></div>
-            </div>
-          </article>
-
-          <!-- 02 · Multi-tool -->
-          <article class="card project-card" data-reveal data-spotlight>
-            <div class="card-top">
-              <span class="card-index">02</span>
-              <span class="badge badge-progress"><i class="led led-amber" aria-hidden="true"></i>In progress</span>
-            </div>
-            <h3 class="card-title">ESP32 Multi-Tool</h3>
-            <p class="card-text">
-              A Flipper Zero&ndash;inspired multitool built on ESP32. A 16&times;2 I&sup2;C LCD
-              with a debounced four-button menu, a CC1101 Sub-GHz transceiver
-              (315&ndash;915&nbsp;MHz) with live RSSI readout, and IR receive.
-              Compile-time flags make every module optional.
-            </p>
-            <ul class="tag-list" aria-label="Technologies">
-              <li>ESP32</li><li>CC1101</li><li>Sub-GHz</li><li>IR</li><li>I&sup2;C LCD</li><li>RadioLib</li><li>C++</li>
-            </ul>
-            <div class="card-visual" aria-hidden="true">
-              <div class="lcd-flat">
-                <p class="lcd-line">&gt; IR TOOLS</p>
-                <p class="lcd-line">&gt; SUB-GHZ&nbsp;&nbsp;433.92 MHz</p>
-              </div>
-              <div class="rssi">
-                <span class="rssi-label">RSSI</span>
-                <span class="rssi-bars"><i style="--h:35%"></i><i style="--h:55%"></i><i style="--h:75%"></i><i style="--h:60%"></i><i style="--h:90%"></i></span>
-              </div>
-            </div>
-          </article>
-
-          <!-- 03 · LED strip -->
-          <article class="card project-card" data-reveal data-spotlight>
-            <div class="card-top">
-              <span class="card-index">03</span>
-              <span class="badge badge-done"><i class="led led-green" aria-hidden="true"></i>Complete</span>
-            </div>
-            <h3 class="card-title">WS2812B LED Strip</h3>
-            <p class="card-text">
-              Addressable LED control from first principles — GRB channel ordering,
-              PWM brightness, and a clean PlatformIO project layout, driving a
-              WS2812B strip from GPIO2 with FastLED in C.
-            </p>
-            <ul class="tag-list" aria-label="Technologies">
-              <li>ESP32</li><li>WS2812B</li><li>FastLED</li><li>GRB</li><li>C</li><li>PlatformIO</li>
-            </ul>
-            <div class="card-visual" aria-hidden="true">
-              <div class="led-strip">
-                <i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i><i style="--i:5"></i><i style="--i:6"></i><i style="--i:7"></i>
-              </div>
-              <span class="visual-caption">WS2812B &middot; 8 LEDs &middot; GPIO2</span>
-            </div>
-          </article>
-
-          <!-- 04 · CAD -->
-          <article class="card project-card" data-reveal data-spotlight>
-            <div class="card-top">
-              <span class="card-index">04</span>
-              <span class="badge badge-done"><i class="led led-green" aria-hidden="true"></i>Ongoing</span>
-            </div>
-            <h3 class="card-title">CAD Design &amp; 3D Printing</h3>
-            <p class="card-text">
-              Parametric enclosures in FreeCAD for every embedded build — currently
-              modeling a housing for the round GC9A01 display. Parts export to
-              STL for FDM printing.
-            </p>
-            <ul class="tag-list" aria-label="Technologies">
-              <li>FreeCAD</li><li>Parametric CAD</li><li>FDM</li><li>STL</li>
-            </ul>
-            <div class="card-visual" aria-hidden="true">
-              <svg class="cad-iso" viewBox="0 0 200 120" fill="none" stroke="currentColor" stroke-width="1.2">
-                <!-- enclosure wireframe, isometric -->
-                <g class="cad-solid">
-                  <path d="M60 30 L140 30 L170 48 L90 48 Z"/>
-                  <path d="M90 48 L170 48 L170 88 L90 88 Z"/>
-                  <path d="M60 30 L90 48 L90 88 L60 70 Z"/>
-                  <circle cx="130" cy="68" r="14" stroke-dasharray="3 4"/>
-                  <circle cx="130" cy="68" r="7"/>
-                </g>
-                <g class="cad-dims" stroke-dasharray="2 4">
-                  <path d="M60 22 L140 22"/>
-                  <path d="M60 18 L60 26 M140 18 L140 26"/>
-                  <path d="M180 48 L180 88"/>
-                  <path d="M176 48 L184 48 M176 88 L184 88"/>
-                </g>
-              </svg>
-              <span class="visual-caption">FreeCAD &middot; STL &middot; FDM</span>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- ══════════ STACK ══════════ -->
-    <section class="section" id="stack" aria-labelledby="stack-title">
-      <div class="container">
-        <header class="section-head" data-reveal>
-          <p class="section-label">// 02 — technologies &amp; tools</p>
-          <h2 class="section-title" id="stack-title">Tech stack</h2>
-          <p class="section-sub">The bench setup — silicon, software, and the tools that tie them together.</p>
-        </header>
-
-        <div class="bento">
-          <article class="card bento-card" data-reveal data-spotlight>
-            <div class="bento-head">
-              <span class="bento-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M9 3v4M15 3v4M9 17v4M15 17v4M3 9h4M3 15h4M17 9h4M17 15h4"/></svg>
-              </span>
-              <h3>Hardware &amp; Firmware</h3>
-            </div>
-            <ul class="spec-list">
-              <li>ESP32 / ESP32-C3</li>
-              <li>SPI / I&sup2;C / UART</li>
-              <li>TFT &amp; LED display drivers</li>
-              <li>Sub-GHz RF (CC1101)</li>
-              <li>Circuit design &amp; prototyping</li>
-            </ul>
-          </article>
-
-          <article class="card bento-card" data-reveal data-spotlight>
-            <div class="bento-head">
-              <span class="bento-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m8 8-4 4 4 4M16 8l4 4-4 4M13 5l-2 14"/></svg>
-              </span>
-              <h3>Software Engineering</h3>
-            </div>
-            <ul class="spec-list">
-              <li>C / C++ (embedded)</li>
-              <li>JavaScript (ES6+)</li>
-              <li>HTML5 / CSS3</li>
-              <li>Spotify Web API</li>
-              <li>OAuth 2.0</li>
-              <li>Async JSON parsing</li>
-            </ul>
-          </article>
-
-          <article class="card bento-card" data-reveal data-spotlight>
-            <div class="bento-head">
-              <span class="bento-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4L14.5 12 12 9.5l2.7-3.2Z"/></svg>
-              </span>
-              <h3>Tools &amp; Environments</h3>
-            </div>
-            <ul class="spec-list">
-              <li>PlatformIO</li>
-              <li>FreeCAD (parametric)</li>
-              <li>Additive manufacturing</li>
-              <li>Git &amp; GitHub</li>
-              <li>Zed / VS Code on Windows</li>
-            </ul>
-          </article>
-
-          <article class="card bento-card bento-wide" data-reveal data-spotlight>
-            <div class="bento-head">
-              <span class="bento-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5 5-2Z"/></svg>
-              </span>
-              <h3>Currently exploring</h3>
-            </div>
-            <p class="bento-text">
-              Physical build &amp; enclosure for the GC9A01 display — and looking
-              toward robotics as the next frontier.
-            </p>
-            <ul class="tag-list" aria-label="Exploration topics">
-              <li>Enclosure design</li><li>Hardware assembly</li><li>Robotics</li>
-            </ul>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- ══════════ ABOUT ══════════ -->
-    <section class="section" id="about" aria-labelledby="about-title">
-      <div class="container">
-        <header class="section-head" data-reveal>
-          <p class="section-label">// 03 — background</p>
-          <h2 class="section-title" id="about-title">About</h2>
-        </header>
-
-        <div class="about-grid">
-          <div class="about-copy" data-reveal>
+    <div class="content">
+      <section id="projects">
+        <h2>Selected projects</h2>
+        <div class="work">
+          <a href="https://github.com/skornuta/Project-1-Supervised-Learning"
+            ><svg aria-hidden="true" viewBox="0 0 480 230">
+              <circle cx="80" cy="42" r="5" fill="#84b7e6" />
+              <circle cx="80" cy="58" r="5" fill="#84b7e6" />
+              <circle cx="80" cy="74" r="5" fill="#84b7e6" />
+              <circle cx="80" cy="90" r="5" fill="#84b7e6" />
+              <circle cx="80" cy="106" r="5" fill="#84b7e6" />
+              <circle cx="80" cy="122" r="5" fill="#84b7e6" />
+              <circle cx="80" cy="138" r="5" fill="#84b7e6" />
+              <circle cx="80" cy="154" r="5" fill="#84b7e6" />
+              <circle cx="80" cy="170" r="5" fill="#84b7e6" />
+              <circle cx="80" cy="186" r="5" fill="#84b7e6" />
+              <circle cx="96" cy="42" r="5" fill="#84b7e6" />
+              <circle cx="96" cy="58" r="5" fill="#84b7e6" />
+              <circle cx="96" cy="74" r="5" fill="#84b7e6" />
+              <circle cx="96" cy="90" r="5" fill="#84b7e6" />
+              <circle cx="96" cy="106" r="5" fill="#84b7e6" />
+              <circle cx="96" cy="122" r="5" fill="#84b7e6" />
+              <circle cx="96" cy="138" r="5" fill="#84b7e6" />
+              <circle cx="96" cy="154" r="5" fill="#84b7e6" />
+              <circle cx="96" cy="170" r="5" fill="#84b7e6" />
+              <circle cx="96" cy="186" r="5" fill="#84b7e6" />
+              <circle cx="112" cy="42" r="5" fill="#84b7e6" />
+              <circle cx="112" cy="58" r="5" fill="#84b7e6" />
+              <circle cx="112" cy="74" r="5" fill="#84b7e6" />
+              <circle cx="112" cy="90" r="5" fill="#84b7e6" />
+              <circle cx="112" cy="106" r="5" fill="#84b7e6" />
+              <circle cx="112" cy="122" r="5" fill="#84b7e6" />
+              <circle cx="112" cy="138" r="5" fill="#84b7e6" />
+              <circle cx="112" cy="154" r="5" fill="#84b7e6" />
+              <circle cx="112" cy="170" r="5" fill="#84b7e6" />
+              <circle cx="112" cy="186" r="5" fill="#84b7e6" />
+              <circle cx="128" cy="42" r="5" fill="#84b7e6" />
+              <circle cx="128" cy="58" r="5" fill="#84b7e6" />
+              <circle cx="128" cy="74" r="5" fill="#84b7e6" />
+              <circle cx="128" cy="90" r="5" fill="#84b7e6" />
+              <circle cx="128" cy="106" r="5" fill="#84b7e6" />
+              <circle cx="128" cy="122" r="5" fill="#84b7e6" />
+              <circle cx="128" cy="138" r="5" fill="#84b7e6" />
+              <circle cx="128" cy="154" r="5" fill="#84b7e6" />
+              <circle cx="128" cy="170" r="5" fill="#84b7e6" />
+              <circle cx="128" cy="186" r="5" fill="#84b7e6" />
+              <circle cx="144" cy="42" r="5" fill="#84b7e6" />
+              <circle cx="144" cy="58" r="5" fill="#84b7e6" />
+              <circle cx="144" cy="74" r="5" fill="#84b7e6" />
+              <circle cx="144" cy="90" r="5" fill="#84b7e6" />
+              <circle cx="144" cy="106" r="5" fill="#84b7e6" />
+              <circle cx="144" cy="122" r="5" fill="#84b7e6" />
+              <circle cx="144" cy="138" r="5" fill="#84b7e6" />
+              <circle cx="144" cy="154" r="5" fill="#84b7e6" />
+              <circle cx="144" cy="170" r="5" fill="#84b7e6" />
+              <circle cx="144" cy="186" r="5" fill="#84b7e6" />
+              <circle cx="160" cy="42" r="5" fill="#84b7e6" />
+              <circle cx="160" cy="58" r="5" fill="#84b7e6" />
+              <circle cx="160" cy="74" r="5" fill="#84b7e6" />
+              <circle cx="160" cy="90" r="5" fill="#84b7e6" />
+              <circle cx="160" cy="106" r="5" fill="#84b7e6" />
+              <circle cx="160" cy="122" r="5" fill="#84b7e6" />
+              <circle cx="160" cy="138" r="5" fill="#84b7e6" />
+              <circle cx="160" cy="154" r="5" fill="#84b7e6" />
+              <circle cx="160" cy="170" r="5" fill="#84b7e6" />
+              <circle cx="160" cy="186" r="5" fill="#84b7e6" />
+              <circle cx="176" cy="42" r="5" fill="#84b7e6" />
+              <circle cx="176" cy="58" r="5" fill="#84b7e6" />
+              <circle cx="176" cy="74" r="5" fill="#84b7e6" />
+              <circle cx="176" cy="90" r="5" fill="#84b7e6" />
+              <circle cx="176" cy="106" r="5" fill="#84b7e6" />
+              <circle cx="176" cy="122" r="5" fill="#1b599a" />
+              <circle cx="176" cy="138" r="5" fill="#84b7e6" />
+              <circle cx="176" cy="154" r="5" fill="#84b7e6" />
+              <circle cx="176" cy="170" r="5" fill="#84b7e6" />
+              <circle cx="176" cy="186" r="5" fill="#84b7e6" />
+              <circle cx="192" cy="42" r="5" fill="#84b7e6" />
+              <circle cx="192" cy="58" r="5" fill="#84b7e6" />
+              <circle cx="192" cy="74" r="5" fill="#84b7e6" />
+              <circle cx="192" cy="90" r="5" fill="#84b7e6" />
+              <circle cx="192" cy="106" r="5" fill="#1b599a" />
+              <circle cx="192" cy="122" r="5" fill="#1b599a" />
+              <circle cx="192" cy="138" r="5" fill="#84b7e6" />
+              <circle cx="192" cy="154" r="5" fill="#84b7e6" />
+              <circle cx="192" cy="170" r="5" fill="#84b7e6" />
+              <circle cx="192" cy="186" r="5" fill="#84b7e6" />
+              <circle cx="208" cy="42" r="5" fill="#84b7e6" />
+              <circle cx="208" cy="58" r="5" fill="#84b7e6" />
+              <circle cx="208" cy="74" r="5" fill="#84b7e6" />
+              <circle cx="208" cy="90" r="5" fill="#1b599a" />
+              <circle cx="208" cy="106" r="5" fill="#1b599a" />
+              <circle cx="208" cy="122" r="5" fill="#1b599a" />
+              <circle cx="208" cy="138" r="5" fill="#1b599a" />
+              <circle cx="208" cy="154" r="5" fill="#1b599a" />
+              <circle cx="208" cy="170" r="5" fill="#84b7e6" />
+              <circle cx="208" cy="186" r="5" fill="#84b7e6" />
+              <circle cx="224" cy="42" r="5" fill="#84b7e6" />
+              <circle cx="224" cy="58" r="5" fill="#84b7e6" />
+              <circle cx="224" cy="74" r="5" fill="#84b7e6" />
+              <circle cx="224" cy="90" r="5" fill="#1b599a" />
+              <circle cx="224" cy="106" r="5" fill="#1b599a" />
+              <circle cx="224" cy="122" r="5" fill="#1b599a" />
+              <circle cx="224" cy="138" r="5" fill="#1b599a" />
+              <circle cx="224" cy="154" r="5" fill="#1b599a" />
+              <circle cx="224" cy="170" r="5" fill="#84b7e6" />
+              <circle cx="224" cy="186" r="5" fill="#84b7e6" />
+              <circle cx="240" cy="42" r="5" fill="#84b7e6" />
+              <circle cx="240" cy="58" r="5" fill="#84b7e6" />
+              <circle cx="240" cy="74" r="5" fill="#1b599a" />
+              <circle cx="240" cy="90" r="5" fill="#1b599a" />
+              <circle cx="240" cy="106" r="5" fill="#1b599a" />
+              <circle cx="240" cy="122" r="5" fill="#1b599a" />
+              <circle cx="240" cy="138" r="5" fill="#1b599a" />
+              <circle cx="240" cy="154" r="5" fill="#1b599a" />
+              <circle cx="240" cy="170" r="5" fill="#84b7e6" />
+              <circle cx="240" cy="186" r="5" fill="#84b7e6" />
+              <circle cx="256" cy="42" r="5" fill="#84b7e6" />
+              <circle cx="256" cy="58" r="5" fill="#1b599a" />
+              <circle cx="256" cy="74" r="5" fill="#84b7e6" />
+              <circle cx="256" cy="90" r="5" fill="#1b599a" />
+              <circle cx="256" cy="106" r="5" fill="#1b599a" />
+              <circle cx="256" cy="122" r="5" fill="#1b599a" />
+              <circle cx="256" cy="138" r="5" fill="#1b599a" />
+              <circle cx="256" cy="154" r="5" fill="#1b599a" />
+              <circle cx="256" cy="170" r="5" fill="#84b7e6" />
+              <circle cx="256" cy="186" r="5" fill="#1b599a" />
+              <circle cx="272" cy="42" r="5" fill="#1b599a" />
+              <circle cx="272" cy="58" r="5" fill="#84b7e6" />
+              <circle cx="272" cy="74" r="5" fill="#1b599a" />
+              <circle cx="272" cy="90" r="5" fill="#1b599a" />
+              <circle cx="272" cy="106" r="5" fill="#1b599a" />
+              <circle cx="272" cy="122" r="5" fill="#1b599a" />
+              <circle cx="272" cy="138" r="5" fill="#1b599a" />
+              <circle cx="272" cy="154" r="5" fill="#1b599a" />
+              <circle cx="272" cy="170" r="5" fill="#1b599a" />
+              <circle cx="272" cy="186" r="5" fill="#1b599a" />
+              <circle cx="288" cy="42" r="5" fill="#1b599a" />
+              <circle cx="288" cy="58" r="5" fill="#1b599a" />
+              <circle cx="288" cy="74" r="5" fill="#1b599a" />
+              <circle cx="288" cy="90" r="5" fill="#1b599a" />
+              <circle cx="288" cy="106" r="5" fill="#1b599a" />
+              <circle cx="288" cy="122" r="5" fill="#1b599a" />
+              <circle cx="288" cy="138" r="5" fill="#1b599a" />
+              <circle cx="288" cy="154" r="5" fill="#1b599a" />
+              <circle cx="288" cy="170" r="5" fill="#1b599a" />
+              <circle cx="288" cy="186" r="5" fill="#1b599a" />
+              <circle cx="304" cy="42" r="5" fill="#1b599a" />
+              <circle cx="304" cy="58" r="5" fill="#1b599a" />
+              <circle cx="304" cy="74" r="5" fill="#1b599a" />
+              <circle cx="304" cy="90" r="5" fill="#1b599a" />
+              <circle cx="304" cy="106" r="5" fill="#1b599a" />
+              <circle cx="304" cy="122" r="5" fill="#1b599a" />
+              <circle cx="304" cy="138" r="5" fill="#1b599a" />
+              <circle cx="304" cy="154" r="5" fill="#1b599a" />
+              <circle cx="304" cy="170" r="5" fill="#1b599a" />
+              <circle cx="304" cy="186" r="5" fill="#1b599a" />
+              <circle cx="320" cy="42" r="5" fill="#1b599a" />
+              <circle cx="320" cy="58" r="5" fill="#1b599a" />
+              <circle cx="320" cy="74" r="5" fill="#1b599a" />
+              <circle cx="320" cy="90" r="5" fill="#1b599a" />
+              <circle cx="320" cy="106" r="5" fill="#1b599a" />
+              <circle cx="320" cy="122" r="5" fill="#1b599a" />
+              <circle cx="320" cy="138" r="5" fill="#1b599a" />
+              <circle cx="320" cy="154" r="5" fill="#1b599a" />
+              <circle cx="320" cy="170" r="5" fill="#1b599a" />
+              <circle cx="320" cy="186" r="5" fill="#1b599a" />
+              <circle cx="336" cy="42" r="5" fill="#1b599a" />
+              <circle cx="336" cy="58" r="5" fill="#1b599a" />
+              <circle cx="336" cy="74" r="5" fill="#1b599a" />
+              <circle cx="336" cy="90" r="5" fill="#1b599a" />
+              <circle cx="336" cy="106" r="5" fill="#1b599a" />
+              <circle cx="336" cy="122" r="5" fill="#1b599a" />
+              <circle cx="336" cy="138" r="5" fill="#1b599a" />
+              <circle cx="336" cy="154" r="5" fill="#1b599a" />
+              <circle cx="336" cy="170" r="5" fill="#1b599a" />
+              <circle cx="336" cy="186" r="5" fill="#1b599a" />
+              <circle cx="352" cy="42" r="5" fill="#1b599a" />
+              <circle cx="352" cy="58" r="5" fill="#1b599a" />
+              <circle cx="352" cy="74" r="5" fill="#1b599a" />
+              <circle cx="352" cy="90" r="5" fill="#1b599a" />
+              <circle cx="352" cy="106" r="5" fill="#1b599a" />
+              <circle cx="352" cy="122" r="5" fill="#1b599a" />
+              <circle cx="352" cy="138" r="5" fill="#1b599a" />
+              <circle cx="352" cy="154" r="5" fill="#1b599a" />
+              <circle cx="352" cy="170" r="5" fill="#1b599a" />
+              <circle cx="352" cy="186" r="5" fill="#1b599a" />
+              <circle cx="368" cy="42" r="5" fill="#1b599a" />
+              <circle cx="368" cy="58" r="5" fill="#1b599a" />
+              <circle cx="368" cy="74" r="5" fill="#1b599a" />
+              <circle cx="368" cy="90" r="5" fill="#1b599a" />
+              <circle cx="368" cy="106" r="5" fill="#1b599a" />
+              <circle cx="368" cy="122" r="5" fill="#1b599a" />
+              <circle cx="368" cy="138" r="5" fill="#1b599a" />
+              <circle cx="368" cy="154" r="5" fill="#1b599a" />
+              <circle cx="368" cy="170" r="5" fill="#1b599a" />
+              <circle cx="368" cy="186" r="5" fill="#1b599a" />
+              <circle cx="384" cy="42" r="5" fill="#1b599a" />
+              <circle cx="384" cy="58" r="5" fill="#1b599a" />
+              <circle cx="384" cy="74" r="5" fill="#1b599a" />
+              <circle cx="384" cy="90" r="5" fill="#1b599a" />
+              <circle cx="384" cy="106" r="5" fill="#1b599a" />
+              <circle cx="384" cy="122" r="5" fill="#1b599a" />
+              <circle cx="384" cy="138" r="5" fill="#1b599a" />
+              <circle cx="384" cy="154" r="5" fill="#1b599a" />
+              <circle cx="384" cy="170" r="5" fill="#1b599a" />
+              <circle cx="384" cy="186" r="5" fill="#1b599a" />
+              <circle cx="400" cy="42" r="5" fill="#1b599a" />
+              <circle cx="400" cy="58" r="5" fill="#1b599a" />
+              <circle cx="400" cy="74" r="5" fill="#1b599a" />
+              <circle cx="400" cy="90" r="5" fill="#1b599a" />
+              <circle cx="400" cy="106" r="5" fill="#1b599a" />
+              <circle cx="400" cy="122" r="5" fill="#1b599a" />
+              <circle cx="400" cy="138" r="5" fill="#1b599a" />
+              <circle cx="400" cy="154" r="5" fill="#1b599a" />
+              <circle cx="400" cy="170" r="5" fill="#1b599a" />
+              <circle cx="400" cy="186" r="5" fill="#1b599a" />
+            </svg>
+            <h3>Titanic survival prediction ↗</h3>
             <p>
-              I&rsquo;m a maker and developer working where embedded systems, firmware,
-              and the frontend meet. My process is hardware-first: pick a
-              microcontroller, wire it up, write the firmware, then build whatever
-              software the project demands.
-            </p>
+              I compared three machine learning models on Titanic passenger
+              records. A random forest performed best in cross-validation and
+              scored 76.6% on Kaggle.
+            </p></a
+          >
+          <a href="https://github.com/skornuta/mp3-to-desmos"
+            ><svg aria-hidden="true" viewBox="0 0 480 230">
+              <polyline
+                points="0,115.0 3,118.14686928843183 6,121.22792411044608 9,124.17903156107977 12,126.93937750732381 15,129.45301624482312 18,131.67029166494 21,133.5490923245517 24,135.0559071156423 27,136.1666534033053 30,136.8672554074531 33,137.15395709477772 36,137.03336075775073 39,136.52218961027728 42,135.6467799422255 45,134.44231546285639 48,132.95182324448834 51,131.22495697832986 54,129.31659891197893 57,127.28531670630346 60,125.19171540168367 63,123.09672761627505 66,121.0598869339867 69,119.13763012684001 72,117.3816733737787 75,115.83750599388321 78,114.54304244372983 81,113.52746950226529 84,112.8103207748952 87,112.40080500899577 90,112.29740836498698 93,112.48778388798083 96,112.94893414675764 99,113.64768553145798 102,114.54144521651143 105,115.57922448945428 108,116.70290520408766 111,117.84871971411481 114,118.94890894431185 117,119.9335184067759 120,120.73228809551593 123,121.27658939538121 126,121.50136049635766 129,121.34699135847447 132,120.76111004315918 135,119.70022420088321 138,118.13117463945659 141,116.0323621205051 144,113.39471374441645 147,110.22236136243458 150,106.53301125283159 153,102.35799165213145 156,97.74197246384792 159,92.74235938789299 162,87.4283726301932 165,81.8798280700969 168,76.18564609312274 171,70.44212005771217 174,64.75098238956816 177,59.21731143614346 180,53.947326338441165 183,49.04612018357427 186,44.615383512674605 189,40.7511708269472 192,37.54176204240907 195,35.065668904327914 198,33.389833229242385 201,32.5680595687769 204,32.63971958600153 207,33.628759227797026 210,35.543032813701394 213,38.37398060972519 216,42.09665849580982 219,46.670120159209624 222,52.03814404974347 225,58.1302893138015 228,64.86325727518857 231,72.14252793635319 234,79.8642346038449 237,87.9172342498937 240,96.18532673936501 243,104.54957268500009 246,112.89065752360457 249,121.0912484823768 252,129.03829144822427 255,136.62519635322462 258,143.75386250536602 261,150.33649925484636 264,156.297202394317 267,161.57325262299028 270,166.11610911374788 273,169.8920785448945 276,172.88264771503498 279,175.08447586158536 282,176.50905085602247 285,177.18202135677387 288,177.14222457237236 291,176.44043634062845 294,175.1378765948338 297,173.3045088134832 300,171.01717660484945 303,168.3576240553583 306,165.41044879129004 309,162.26103781579704 312,158.99353606638306 315,155.6888963009965 318,152.42305640295362 321,149.2652865642135 324,146.2767441585056 327,143.50926857068023 330,141.00444194837857 333,138.7929349468398 336,136.8941492216659 339,135.31616087170863 342,134.05596143417745 345,133.0999855762891 348,132.42490749772548 351,131.99868143240676 354,131.78179567992632 357,131.72870445246812 360,131.78939761726713 363,131.91106524885433 366,132.03981185419798 369,132.12237424392256 372,132.10779731123225 375,131.94902343449056 378,131.6043537977818 381,131.03874355621343 384,130.22489736281491 387,129.14413720139305 390,127.78702059350731 393,126.1536939095091 396,124.25397254180324 399,122.10714691271481 402,119.74152050485895 405,117.19369313432779 408,114.50760935695259 411,111.73339803550843 414,108.92603454492966 417,106.14386171505059 420,103.44700928891346 423,100.89575431626669 426,98.54886643994527 429,96.46198242894376 432,94.68605355679564 435,93.26590753731114 438,92.23896376051641 441,91.63413659607133 444,91.47095665139099 447,91.75893421209541 450,92.49718279804495 453,93.67431400010962 456,95.26860769411782 459,97.24845454007125 462,99.57306055082279 465,102.19339663766883 468,105.0533695873008 471,108.09118506134593 474,111.24086808759414 477,114.43390226366307 480,117.60094563002318"
+                fill="none"
+                stroke="#beeaff"
+                stroke-width="1.8"
+              />
+              <polyline
+                points="0,112.20913770711527 3,115.36487663067602 6,118.53367097332283 9,121.64884649770887 12,124.64503880715911 15,127.45984904847757 18,130.03541617585 21,132.31986465820114 24,134.26858983581138 27,135.845347429222 30,137.02311886370504 33,137.78472996317603 36,138.12320703715739 39,138.04186126730713 42,137.55409941962773 45,136.6829660822099 48,135.46042967224696 51,133.92643118927495 54,132.1277209411307 57,130.1165140741144 60,127.94900055466637 63,125.68374915180198 66,123.38004785595452 69,121.09622496478406 72,118.8879957215755 75,116.80687888760178 78,114.89872597620968 81,113.20240311253278 84,111.74866167605113 87,110.55922912769472 90,109.64614583711312 93,109.01136744872345 96,108.64664551468621 99,108.53369195046317 102,108.64462551513923 105,108.94269117041732 108,109.3832360157302 111,109.91491871462111 114,110.48112309294541 117,111.02154106284907 120,111.47388535091476 123,111.77568880647567 126,111.86614443499566 129,111.68793881319783 132,111.18903124048695 135,110.32433187880632 138,109.05723421408086 141,107.36096039086867 144,105.21968225324233 147,102.62938616792692 150,99.59845578466715 153,96.14795365673928 156,92.31158993683331 159,88.13537400194815 162,83.67695265794573 165,79.00464633787881 168,74.19620224613215 171,69.33729052570115 174,64.51977606099932 177,59.83980430982476 180,55.39574443994169 183,51.28603690423501 186,47.60699532445563 189,44.450614095340825 192,41.90243342565421 195,40.039512587944245 198,38.928559972682486 201,38.624265183234854 204,39.1678739432533 207,40.58604112219127 210,42.88999084709978 213,46.075005610575474 216,50.12025867453493 219,54.98899608999152 222,60.62906649615225 225,66.97378872449463 228,73.94313931142419 231,81.44523450804363 234,89.37807444920608 237,97.63151097396029 240,106.08939532505482 243,114.63185772378208 246,123.13766772049692 249,131.48662233548092 252,139.56190837490584 255,147.2523859474359 258,154.4547421026176 261,161.07546661626188 264,167.03260618487053 267,172.2572585576399 270,176.69477430264823 273,180.30564082366647 276,183.06603074770226 279,184.96800470902124 282,186.01936667159387 285,186.24317806250943 288,185.67694493769102 291,184.37149997686302 294,182.38960812527748 297,179.80433099724883 300,176.69719058114978 303,173.15617720893906 306,169.27365007205805 309,165.1441807034532 312,160.8623907554667 315,156.5208350684668 318,152.20797945901464 321,148.00631990283793 324,143.99068591968233 327,140.22676608412453 330,136.76988781315438 333,133.66407706373647 336,130.94141647542563 339,128.6217129919394 342,126.71247827818965 345,125.20921750710504 348,124.09601451499381 351,123.34639410173207 354,122.92443555977985 357,122.78610551719844 360,122.88077301987542 363,123.15286558109646 366,123.5436217920304 369,123.99289408738439 372,124.44095444061975 375,124.83025613729002 378,125.10710632795217 381,125.22320674899441 384,125.1370237476318 387,124.8149534569483 390,124.23225351510709 393,123.37371896595388 396,122.23408675545525 399,120.81816037605267 402,119.14065352684614 405,117.2257589653562 408,115.10645584099399 411,112.82357554122666 414,110.42465227859036 417,107.9625901441812 420,105.49418301311646 423,103.07852739328057 426,100.7753709684509 429,98.64344113531384 432,96.73879823392005 435,95.11325741497097 438,93.81292119651019 441,92.8768617874523 444,92.33598827370716 447,92.21212887776498 450,92.51735284064779 453,93.25355018193383 456,94.41228083089975 459,95.97489756334457 462,97.9129400054727 465,100.18878986231095 468,102.75657067574681 471,105.56326899224497 474,108.55004798764445 477,111.6537195061732 480,114.8083362541437"
+                fill="none"
+                stroke="#c3eaff"
+                stroke-width="1.8"
+              />
+              <polyline
+                points="0,109.47288702871772 3,112.57565483932531 6,115.76981262709077 9,118.98730368445021 12,122.15935748039203 15,125.21822199128776 18,128.09885905409334 21,130.74055887573542 24,133.08843211340343 27,135.09474128356425 30,136.72003757514068 33,137.9340743222007 36,138.71647429969858 39,139.05713448997415 42,138.95635886106197 45,138.42471682335838 48,137.48263220604608 51,136.15971463495023 54,134.49385191878355 57,132.53008828868542 60,130.31931892666682 63,127.91683601861409 66,125.38076545355794 69,122.77043616290052 72,120.14472587689986 75,117.56042772428867 78,115.07068159666944 81,112.7235125538158 84,110.56051579982349 87,108.61572398184613 90,106.91468784792863 93,105.47379576719604 96,104.29985140434738 99,103.38992210851302 102,102.73146349506541 105,102.30271844817088 108,102.07338153668397 111,102.00551280140847 114,102.05467821815617 117,102.17128803962274 120,102.30209882755908 123,102.39184044523303 126,102.38492570785354 129,102.22719788046773 132,101.8676698372688 135,101.26020849336342 138,100.36511910051522 141,99.15058614312305 144,97.59393083127183 147,95.68264948745846 150,93.41520235952407 153,90.80152843753594 156,87.86326855922405 159,84.6336862923404 162,81.15728360517089 165,77.48911599194417 168,73.69381931757013 171,69.8443679962477 174,66.02059103667091 177,62.307478798554165 180,58.79331885109072 183,55.56770396226872 186,52.719458859180776 189,50.334534889036725 192,48.493923011402146 195,47.27163562622669 198,46.732806581642635 201,46.93195633285562 204,47.91146569120363 207,49.700296991810774 210,52.31299592716786 213,55.749000874549004 216,59.9922794405054 219,65.0113043260784 222,70.7593726652417 225,77.17526489839906 228,84.18423120841273 231,91.6992857635692 234,99.6227816693664 237,107.84823280791855 240,116.2623428042581 243,124.74719634819671 246,133.18256414162096 249,141.4482699316546 252,149.42656649968575 255,157.00446714492102 258,164.07598013842318 261,170.54419580818688 264,176.32317929609425 267,181.33962652284922 270,185.53424639941358 273,188.86283870076767 276,191.29704411646648 279,192.8247506414425 282,193.4501484855071 285,193.1934338679145 288,192.0901702270086 291,190.19032331796436 294,187.55699420311495 297,184.26488107870944 300,180.39850706318867 303,176.05025634790883 306,171.31826535665692 309,166.3042186755679 312,161.11110142816722 315,155.8409604386488 318,150.5927259380345 321,145.46014374108995 324,140.5298648055312 327,135.8797349568038 330,131.57732242617024 333,127.67871483597875 336,124.22761052388822 339,121.25472179497712 342,118.7775000077671 345,116.80018452671099 348,115.31416970313579 351,114.29867637180789 354,113.72170705851266 357,113.54125736257026 360,113.70674996984415 363,114.16065261092503 366,114.84023712823065 369,115.67943375226662 372,116.61073278148739 375,117.5670851533994 378,118.48375389816036 381,119.30007016130156 384,119.96105032109438 387,120.41883463202558 390,120.63391269605528 393,120.5761067713627 396,120.22529032725446 399,119.57182618018615 402,118.61671582320396 405,117.37145900513619 408,115.85763003860126 411,114.10618453055683 414,112.1565170547286 417,110.05529655122011 420,107.8551117889037 423,105.61296392329497 426,103.38864691087771 429,101.24305920937478 432,99.2364917383323 435,97.42693746021365 438,95.86846716295365 441,94.60971410405966 444,93.69250716610892 447,93.15068815362389 450,93.0091439369231 453,93.28307844751244 456,93.97754319920378 459,95.08723821247554 462,96.59658813124929 465,98.48009112304979 468,100.70293102981535 471,103.22183636971343 474,105.98616335578201 477,108.93917425952218 480,112.01947735589494"
+                fill="none"
+                stroke="#c8eaff"
+                stroke-width="1.8"
+              />
+              <polyline
+                points="0,106.8447909388086 3,109.83372359002576 6,112.99020013034294 9,116.24598116008323 12,119.53011850277463 15,122.77073290929741 18,125.89680168502848 21,128.83991044643412 24,131.53592441185958 27,133.92653695983248 30,135.96065658412704 33,137.59559774841748 36,138.79804638036896 39,139.5447767096937 42,139.82310269311583 45,139.63105421321666 48,138.9772754096757 51,137.8806497169352 54,136.36966325743464 57,134.48152499376016 60,132.26106830420198 63,129.75946425491347 66,127.03278165547589 69,124.14043288089589 72,121.14354732303048 75,118.10331612519354 78,115.07935251005462 81,112.1281115165845 84,109.3014113297307 87,106.64509565868501 90,104.19787286591425 93,101.99036286560124 96,100.0443773165469 99,98.37245247139923 102,96.97764736894682 105,95.85361303998802 108,94.98493121969055 111,94.3477139044608 114,93.91044814291853 117,93.63506388743835 120,93.47819672421556 123,93.3926120015121 126,93.32875242549339 129,93.23636770749876 132,93.06618241811707 135,92.77155689789126 138,92.3100959293936 141,91.64516089903375 144,90.74724334796426 147,89.59516107941698 150,88.17704227643532 153,86.49106828498462 156,84.54595170511094 159,82.36113305921108 162,79.96668640698373 165,77.40293167415336 168,74.71975897137789 171,71.97567761215873 174,69.2366097065754 177,66.57445492969262 180,64.06545916842371 183,61.78842508214225 186,59.822807032792305 189,58.24673623421927 192,57.1350242476432 195,56.55719404777383 198,56.57558776827817 201,57.243598902410646 204,58.60407421105458 207,60.68792693225288 210,63.51299817788529 213,67.08319775511728 216,71.38794919685446 219,76.40195668128868 222,82.08530393690178 225,88.38388734956708 228,95.23017750412407 231,102.54429549862635 234,110.23538275841744 237,118.20323593592417 240,126.34017198625368 243,134.53308281869164 246,142.6656341810774 249,150.6205597560288 252,158.2819989276184 255,165.53782537879587 258,172.28191363839258 261,178.4162919160919 264,183.8531320177861 267,188.5165307655987 270,192.34404207113877 273,195.28792451516745 276,197.31607583572946 279,198.41263296321344 282,198.57822399118712 285,197.82986655005155 288,196.2005152623616 291,193.73826910655785 294,190.50525740386811 297,186.5762305816004 300,182.0368886762686 303,176.98198655858738 306,171.51325994529415 309,165.7372202887712 312,159.76286950912683 315,153.69938718739925 318,147.65384323528312 321,141.7289881892528 324,136.02117116895946 327,130.6184322452421 330,125.59881156474076 333,121.02891218538535 336,116.96274732342278 339,113.44089575230053 342,110.48998159769786 345,108.12248692501512 348,106.33689750752737 351,105.11817419046 354,104.43853452229276 357,104.25852199735334 360,104.52833352016263 363,105.18936972387415 366,106.17596769532045 369,107.4172715979166 372,108.83919373581213 375,110.36641683538447 378,111.92438777123604 381,113.44125364099322 384,114.8496929737764 387,116.08859788898319 390,117.10456712447488 393,117.85317491964983 396,118.299986639011 399,118.42129860526741 402,118.20458671091458 405,117.64865581455585 408,116.76348951614483 411,115.56980745396517 414,114.09834458728326 417,112.38887384032144 420,110.48899981447236 423,108.45275687056402 426,106.33904960450435 429,104.20997747311739 432,102.12908798289381 435,100.15960437050747 438,98.362674046872 441,96.79568324240611 444,95.51068130579705 447,94.55295502657336 450,93.95978925533183 453,93.75944509198429 456,93.9703811319412 459,94.6007368520723 462,95.64809034739204 465,97.0994954718463 468,98.93179617531229 471,101.11220864919852 474,103.59915497763853 477,106.34332551597502 480,109.28894134732266"
+                fill="none"
+                stroke="#cdeaff"
+                stroke-width="1.8"
+              />
+              <polyline
+                points="0,104.37627604158233 3,107.19268199333482 6,110.2490151292923 9,113.47807483828497 12,116.80802789519463 15,120.16419897326156 18,123.47091744875974 21,126.65337364316083 24,129.63943774538228 27,132.3613959307786 30,134.75756060718516 33,136.77371520605914 36,138.36435840631373 39,139.49371801312265 42,140.13651077567795 45,140.27843106058336 48,139.9163583312735 51,139.05828063891482 54,137.72293862188803 57,135.9392016539284 60,133.74519459425747 63,131.18719990427198 66,128.31836554533396 69,125.19725391877417 72,121.8862710308499 75,118.45001796423905 78,114.95360854196362 81,111.460997735582 84,108.0333648822084 87,104.72759414888094 90,101.59489196141905 93,98.67957736942634 96,96.01807664675314 99,93.63814794832537 102,91.55835570103696 105,89.78780775655616 108,88.32616134847319 111,87.1638967548401 114,86.28285045347722 117,85.6569926544603 120,85.25342757972632 123,85.03358890174692 126,84.95459750569698 129,84.97074433855538 132,85.03505766877892 135,85.10091169195883 138,85.12363214493479 141,85.06205446868316 144,84.87999109517858 147,84.54756660221898 150,84.04238273089872 153,83.35047951340876 156,82.46706390888443 159,81.39698326382663 162,80.15492745305315 165,78.76535055290549 168,77.26211017419513 171,75.68782995414267 174,74.09299798732236 177,72.53482098003073 180,71.0758604615227 183,69.78248331101754 186,68.72316400817078 189,67.96668025269098 192,67.5802468141979 195,67.62763457972889 198,68.16732270444516 201,69.25073151101644 204,70.92058232467802 207,73.20942780379133 210,76.13839258892342 213,79.71615933389602 216,83.93822951265595 219,88.78648195197138 222,94.22904497740748 225,100.2204905502746 228,106.70235099950982 231,113.6039511051982 234,120.84354056265306 237,128.32970443838045 240,135.9630223056138 243,143.63794048964266 246,151.2448164182777 249,158.67208959717937 252,165.8085303269801 255,172.5455150367062 258,178.77927608531954 261,184.4130741098774 264,189.3592424739814 267,193.5410560624171 270,196.89438051592217 273,199.3690629142129 276,200.93003077989007 279,201.55807295133943 282,201.25028319991912 285,200.02015527010198 288,197.89732611345033 291,194.92697227369624 294,191.16887246357393 297,186.69615715951028 300,181.59377333996923 303,175.95669913099903 306,169.88794893814082 309,163.49641449704725 312,156.89459104897895 315,150.19624045107125 318,143.51404440259446 321,136.9573010750198 324,130.6297172739538 327,124.62734586407282 330,119.03671461330262 333,113.93318794741874 336,109.3795974652244 339,105.4251705852809 342,102.10477953585429 345,99.43852523464162 348,97.43166262031286 351,96.07486588780617 354,95.3448240401551 357,95.20514939583265 360,95.6075743696937 363,96.49340515363207 366,97.79519502033637 369,99.43859500062196 372,101.34433575924245 375,103.430291707414 378,105.61357680592776 381,107.81262116448215 384,109.94917843407997 387,111.95021609296529 390,113.74964398584916 393,115.28984080611352 396,116.52294350022885 399,117.4118706884595 402,117.93105798184828 405,118.06689036222758 408,117.81782439757305 411,117.19420080012459 414,116.21775550753136 417,114.9208448882266 420,113.34540765861911 423,111.54169248022689 426,109.56678582396117 429,107.48297941025055 432,105.35602024423376 435,103.25328887708704 438,101.24195297759334 441,99.38714356135938 444,97.75020029746915 447,96.38703022245821 450,95.34662099687603 453,94.66974562544439 456,94.38789043823785 459,94.52243223020082 462,95.08408393153199 465,96.07262119910934 468,97.47689505729413 471,99.2751283597631 474,101.4354865789603 477,103.91690644000899 480,106.67015937772574"
+                fill="none"
+                stroke="#d2eaff"
+                stroke-width="1.8"
+              />
+              <polyline
+                points="0,102.11564625524618 3,104.70416154478893 6,107.59971641113458 9,110.73737199090975 12,114.0457445144456 15,117.44877531610594 18,120.86760202578223 21,124.22248392025115 24,127.43473341357465 27,130.4286058663301 30,133.13310128372166 33,135.48363401246695 36,137.42353016715472 39,138.90531712315124 42,139.89177488541395 45,140.356725339796 48,140.2855421569657 51,139.67537127660827 54,138.5350592694771 57,136.88479427071945 60,134.75547141322585 63,132.18780158266165 66,129.23118869359502 69,125.94240638946886 72,122.38410995625685 75,118.62322318964075 78,114.72924287157662 81,110.7725053236777 84,106.82246016952625 87,102.94599594255463 90,99.20586053664388 93,95.65921675816573 96,92.35636947373172 99,89.33969615620427 102,86.64280713475507 105,84.28995569539181 108,82.29571151553537 111,80.66490392166492 114,79.392834312773 117,78.46574997812004 120,77.86156463833932 123,77.55080453155371 126,77.49775291800921 129,77.66176064071412 132,77.9986859904592 135,78.46242369457556 138,79.00648046862675 141,79.58555330099486 144,80.15706651580228 147,80.68262468444294 150,81.1293406055332 153,81.47100079398217 156,81.68903513140312 159,81.77326242616361 162,81.72238948320171 165,81.54424774304664 168,81.25575845222171 171,80.8826244976884 174,80.45875429328277 177,80.02543026066269 180,79.63024131761964 183,79.32580519591204 186,79.16831219339223 189,79.21592697081465 192,79.5270891012181 195,80.15875616053206 198,81.16463512877651 201,82.59344869603325 204,84.48728270934717 207,86.88005945862164 210,89.79617881383709 213,93.24936545395218 216,97.24175565853146 219,101.76325148071125 222,106.79116372139158 225,112.29015813550141 228,118.2125118932297 231,124.49867967473658 234,131.0781610851817 237,137.87065352900296 240,144.78746746644836 243,151.73317427215977 246,158.60745089381334 249,165.30708032089964 252,171.72806265209604 255,177.76778840330974 258,183.32722371022493 261,188.31305630360532 264,192.63975159756185 267,196.23146992496984 270,199.02379884436223 273,200.9652584635923 276,202.01854278403047 279,202.16146604600124 282,201.387589809695 285,199.706513874614 288,197.1438219479876 291,193.7406810305967 294,189.55310160262525 297,184.65087366624527 300,179.11620134240778 303,173.04206584128912 306,166.53035305589296 309,159.68978760987852 312,152.63371978766943 315,145.47781527497503 318,138.33769995529317 321,131.32661308568981 324,124.55312198623187 327,118.11894992569721 330,112.11696620614366 333,106.62938360496787 336,101.7262034179221 339,97.46394247889758 342,93.88466985396964 345,91.01537357973385 348,88.86767001652566 351,87.43786030427027 354,86.7073302377244 357,86.64328181599691 360,87.1997769628343 363,88.31906664595888 366,89.9331720203059 369,91.96567843940049 372,94.33369835912218 375,96.94995541285341 378,99.72493935416938 381,102.56908020198013 384,105.39488981255688 387,108.11902024177925 390,110.66419061727021 393,112.96093775221601 396,114.94915031083953 399,116.57935186408459 402,117.81370451448886 405,118.62671176336565 408,119.00560676759956 411,118.95041990263668 414,118.47372742098207 417,117.60009077812595 420,116.36520369956862 423,114.81477110029921 426,113.00315037055631 429,110.9917911540581 432,108.8475144322737 435,106.64067537919303 438,104.44325697993169 441,102.32694275598547 444,100.3612170820403 447,98.61154051604507 450,97.13764532776992 453,95.99199306238154 456,95.21843160319145 459,94.851083915397 462,94.9134945963478 465,95.41805368248863 468,96.36571003844621 471,97.745979260197 474,99.53724354845909 477,101.70733363842963 480,104.21437579252168"
+                fill="none"
+                stroke="#d7eaff"
+                stroke-width="1.8"
+              />
+              <polyline
+                points="0,100.10713760058282 3,102.41681736419244 6,105.09399966233124 9,108.07721086000093 12,111.29686923913634 15,114.67700104785723 18,118.13710023101477 21,121.59408556127967 24,124.96430681913523 27,128.1655507995311 30,131.11899826882035 33,133.75108454398406 36,135.99521907333423 39,137.79332319159556 42,139.0971500034954 45,139.869355995556 48,140.08430034143754 51,139.72855479025912 54,138.80111433482 57,137.31330636358686 60,135.28840351839878 63,132.76095282112462 66,129.7758406141033 69,126.38711930783079 72,122.65662768567913 75,118.6524414379669 78,114.44719456634805 81,110.11631521848066 84,105.73622131319723 87,101.38252195719329 90,97.12827012416798 93,93.04231038452286 96,89.18776268530539 99,85.62067936102137 102,82.38890780702044 105,79.53118569244207 108,77.07648937334788 111,75.04364944925331 114,73.4412403607551 117,72.26774373326444 120,71.51197801632601 123,71.15378003270985 126,71.16491751359489 129,71.51020572256452 132,72.14879601408192 135,73.0355997654801 138,74.12280767739064 141,75.36146204343662 144,76.703038306619 147,78.1009920794798 150,79.51222881102838 153,80.8984554095338 156,82.22737632200017 159,83.47370074664572 162,84.61993270703863 165,85.65692151631387 168,86.58415655852048 171,87.40979714762074 174,88.15043531766938 177,88.83059656806898 180,89.48199065107707 183,90.14253126288561 186,90.85514980955674 189,91.666434101269 192,92.62512773469564 195,93.78052992523538 198,95.18083854223535 201,96.87148100061985 204,98.8934784182616 207,101.28188803562885 210,104.06436731786715 213,107.25990045413735 216,110.87772419799492 219,114.91648524625921 222,119.36365574751338 225,124.19522720251138 228,129.37569612348378 231,134.85834752857795 234,140.58583484300607 237,146.49104724752794 240,152.49824814669333 243,158.52446140950838 246,164.48107554159853 249,170.2756301458039 252,175.81374406616672 255,181.0011406168034 258,185.74572237695858 261,189.95964626509632 264,193.56134903838904 267,196.4774740199863 270,198.6446517253416 273,200.01109010095018 276,200.53793423525747 279,200.20036055586428 282,198.98837656790909 285,196.90730397180144 288,193.97793036171072 291,190.23632247197378 294,185.73330191902576 297,180.53359238787613 300,174.71465503977177 303,168.36523638044548 306,161.58365974359228 309,154.47589774224338 312,147.15346836893207 315,139.73120175228541 318,132.32492779544677 321,125.04913694986705 324,118.01466716473647 327,111.32646957605367 330,105.08150376918695 333,99.36681050447693 336,94.25780570626641 339,89.81683437897453 342,86.0920170522892 345,83.11641451666407 348,80.9075291545291 351,79.4671532814681 354,78.78156677519871 357,78.82207808464423 360,79.54589467402278 363,80.89730126136683 366,82.80911704253755 369,85.2043966229967 372,87.99833376562098 375,91.10032243805375 378,94.41612611764238 381,97.85010396922944 384,101.30744140533622 387,104.69633269383681 390,107.93006468851036 393,110.92895338577657 396,113.62208878972748 399,115.94884840259216 402,117.86014542873944 405,119.31938434436802 408,120.30310368022018 411,120.80129351399974 414,120.81738308500395 417,120.36790193206367 420,119.4818258222239 423,118.19962629018946 426,116.57204966413883 429,114.65865784151657 432,112.52616864517805 435,110.24663820275495 438,107.89553134116841 441,105.54972839120381 444,103.28551799980764 447,101.17662552588622 450,99.29232535476334 453,97.69568304306688 456,96.44196966473079 459,95.57728616252496 462,95.13743003562205 465,95.14703045183374 468,95.61897102150944 471,96.55411218149875 474,97.9413175950988 477,99.75778136628789 480,101.9696453835077"
+                fill="none"
+                stroke="#dceaff"
+                stroke-width="1.8"
+              />
+              <polyline
+                points="0,98.3900525901606 3,100.37537741300264 6,102.78079059855742 9,105.54944636516879 12,108.61491069655101 15,111.90279043862009 18,115.33254534092794 21,118.81943840422271 24,122.27657680011647 27,125.61699371021848 30,128.7557207328518 33,131.61180103795883 36,134.11019519699946 39,136.183534526698 42,137.77368078695062 45,138.83305606098855 48,139.32571249290436 51,139.22811811598714 54,138.52964210997678 57,137.23273029837674 60,135.35276935188335 63,132.91764581045834 66,129.96701348512312 69,126.55128986730165 72,122.73040868473254 75,118.57236153930289 78,114.15156650267454 81,109.54710551117259 84,104.84087529771325 87,100.11569835824683 90,95.4534410346016 93,90.9331851956211 96,86.62949823466789 99,82.61084322362626 102,78.93816714897936 105,75.66370030766706 108,72.82999428570412 111,70.46921962733111 114,68.60273748936737 117,67.24095243910772 120,66.38344627689227 123,66.01938553179443 126,66.12818827451648 129,66.68042929313029 132,67.63895665162498 135,68.96018735030685 138,70.59554536422682 141,72.49300186222182 144,74.59867499127378 147,76.85844530814856 150,79.2195427836693 153,81.63206229627978 156,84.05036664331034 159,86.43433927460305 162,88.7504531108224 165,90.97262683985255 168,93.08284585889757 171,95.07153139808257 174,96.93764815916268 177,98.6885478550735 180,100.33955316062942 183,101.91329359789066 186,103.43881160047202 189,104.95046325555919 192,106.48664384853855 195,108.08837318665344 198,109.79777962825011 201,111.65652468898925 204,113.70421195735031 207,115.97682477774097 210,118.50523672824768 213,121.31383733859603 216,124.41931279858332 219,127.82961766283576 222,131.54316885579107 225,135.54828773742682 228,139.82290974325474 231,144.3345743175334 234,149.040700686956 237,153.88914765378334 240,158.8190482086576 243,163.76190256122618 246,168.64290634452786 249,173.3824844417847 252,177.8979952739465 255,182.10556561831345 258,185.922012227516 261,189.26680378500774 264,192.06401514264599 267,194.2442253842416 270,195.74631206298733 273,196.51909595724905 276,196.5227938353799 279,195.73024094426776 282,194.1278501394481 285,191.71628063329956 288,188.51079610689797 291,184.5412992471798 294,179.85203745666018 297,174.5009823507836 300,168.55889351559023 303,162.10808465287988 306,155.24091750291237 309,148.05805562636382 312,140.66651608172754 315,133.1775621031313 318,125.70448393949813 321,118.36031795643058 324,111.25555585151649 327,104.49589634532309 330,98.18009096767695 333,92.39793357611346 336,87.22844006513134 339,82.73826042492057 342,78.98035998789551 345,75.99300048709006 348,73.79904459069272 351,72.4056000385771 354,71.80401157077665 357,71.97020069555148 360,72.86534519231364 363,74.43688227894486 366,76.6198117863209 369,79.33826865838475 372,82.50732780354426 375,86.03499891441521 378,89.82436447840331 381,93.77581092710022 384,97.78930079643786 387,101.7666329413491 390,105.61363828725882 393,109.24226029419866 396,112.57247221528743 399,115.53398727785982 402,118.06772300307549 405,120.12698688357253 408,121.67835741166087 411,122.70224182715535 414,123.19309975423414 417,123.15932993064192 420,122.62282530474015 423,121.61820969036548 426,120.1917767344566 429,118.40015898515104 432,116.30876117914184 435,113.98999734467783 438,111.52137581008387 441,108.98347961089408 444,106.45789202242568 447,104.02511795855902 450,101.76255175136397 453,99.74254037027195 456,98.03058849414305 459,96.68374808436589 462,95.74923031892362 465,95.26327205793103 468,95.2502825640787 471,95.7222891585185 474,96.6786930299863 477,98.10633871815774 480,99.9798930523306"
+                fill="none"
+                stroke="#e1eaff"
+                stroke-width="1.8"
+              />
+              <polyline
+                points="0,96.9979911564699 3,98.61976825268935 6,100.70529101651353 9,103.20344184065642 12,106.05224729770768 15,109.18038838751764 18,112.50892898460422 21,115.95322036833576 24,119.42493566512809 27,122.83418510875786 30,126.09166129995474 33,129.11076315802387 36,131.809648013318 39,134.11316326736593 42,135.95461219490332 45,137.27731269793662 48,138.03591303879057 51,138.19743464555464 54,137.74201884766237 57,136.66336169301258 60,134.9688286400678 63,132.6792487197265 66,129.82839553013167 69,126.4621699720616 72,122.63750676842491 75,118.42103336466205 78,113.88751561854085 81,109.11812961785536 84,104.19860289514706 87,99.21727114723414 90,94.26309824895026 93,89.4237078389436 96,84.78347404435287 99,80.42171702423167 102,76.41104600152417 105,72.81588840082324 108,69.69123872042522 111,67.08165497172321 114,65.02052406586438 117,63.52961058191362 120,62.618896089365215 123,62.286708804914795 126,62.52013602582096 129,63.29570468483001 132,64.58030869275996 135,66.33235564159209 138,68.50310008518987 141,71.03812612938022 144,73.878938558558 147,76.96461928757704 150,80.23350461362824 153,83.62483858261416 156,87.0803587784159 159,90.54577296234555 162,93.97208817639286 165,97.31675809301609 168,100.54461943673593 171,103.6285940871661 174,106.55013984914413 177,109.29943967819297 180,111.87532620285192 183,114.28494550739165 186,116.5431711453792 189,118.67178606581598 192,120.69845637602606 195,122.65552647803521 198,124.57866995278346 201,126.50543450383775 204,128.47372220693376 207,130.52024816677306 210,132.67902140867017 213,134.9798914092277 216,137.44720210589472 219,140.0985925578232 222,142.9439797258384 225,145.98475419012127 228,149.21321414714606 231,152.6122568606177 234,156.1553400406291 237,159.8067185609295 240,163.52195467573495 243,167.24869264974024 246,170.9276816532637 249,174.49402407999267 252,177.87862029007997 255,181.0097753257776 258,183.81492853266053 261,186.2224633683079 264,188.16355208975295 267,189.5739885523746 270,190.39596206926782 273,190.57972618517493 276,190.08511829668177 279,188.88288925497818 282,186.95580634503767 285,184.29949824491405 288,180.9230166061085 291,176.84909561459372 294,172.11409812847216 297,166.76764456524575 300,160.8719284429358 303,154.50073017393453 306,147.73814817776406 309,140.6770734330475 312,133.41744005370788 315,126.06429018733695 318,118.72569635050202 321,111.51058811375574 324,104.52653273025544 327,97.87752079540046 330,91.66180828892828 333,85.9698653738056 336,80.88248012678672 339,76.46906200255317 342,72.78618536469006 345,69.87640795728541 348,67.76739287007092 351,66.47135551862179 354,65.98484958776395 357,66.28889795322418 360,67.3494664950892 363,69.11827064267395 366,71.53389663951043 369,74.52321207978477 372,78.00303342432117 375,81.88201212155988 378,86.06269578496365 381,90.44371673904945 384,94.92205724277213 387,99.3953389047585 390,103.76408326393752 393,107.9338912350216 396,111.81749109378978 399,115.33660785454276 402,118.42361119450314 405,121.02290440302414 408,123.09202304812163 411,124.60241900828308 414,125.53991304500015 417,125.90480700845993 420,125.71165488341735 423,124.98869999791263 426,123.77699363782679 429,122.12921784390022 432,120.1082421330597 435,117.78545011510042 438,115.23887731955058 441,112.55120587835165 444,109.80766492520308 447,107.09388759686951 450,104.4937763094787 453,102.08742751823483 456,99.94916546705163 459,98.14573154065317 462,96.734671820022 465,95.76296041423751 468,95.26589022390728 471,95.26625613121955 474,95.77384837462019 477,96.78526623141657 480,98.28405428767869"
+                fill="none"
+                stroke="#e6eaff"
+                stroke-width="1.8"
+              />
+              <polyline
+                points="0,95.95819316818968 3,97.18433441907015 6,98.90809632361461 9,101.0851063238739 12,103.65910559772578 15,106.56331027887586 18,109.7220214455986 21,113.05244512101017 24,116.4666786013336 27,119.8738155637285 30,123.182119693582 33,126.30121507619035 36,129.1442413532002 39,131.6299226531426 42,133.68450154037652 45,135.2434926303594 48,136.25321500553267 51,136.67206802311188 54,136.47152139807844 57,135.6367974159345 60,134.1672306083181 63,132.07629802640102 66,129.39132118069037 69,126.15284858731489 72,122.41373547805097 75,118.23794440900865 78,113.69909706718806 81,108.87881336678895 84,103.86487880947229 87,98.74928493886519 90,93.62619045928726 93,88.5898521496343 96,83.73257505257457 99,79.14273055376215 102,74.90288891277389 105,71.08810962336904 108,67.76442874972481 111,64.98757721745606 114,62.801958066286076 117,61.23990404751419 120,60.32122984188872 123,60.05308576155592 126,60.430112269754964 129,61.43488719247982 132,63.038650293596646 135,65.20228311796194 138,67.8775158434678 141,71.00832747445097 144,74.53250118789641 147,78.3832931199351 150,82.49117043745215 153,86.78557323485684 156,91.19665465704364 159,95.65695467463789 162,100.10296509571535 165,104.47654662973173 168,108.72616303781365 171,112.80790249751418 174,116.68626214638462 177,120.33467819550518 180,123.7357908550453 183,126.88144041215794 186,129.77239796425928 189,132.41784135390148 192,134.83459359423335 195,137.04614734358114 198,139.08150462336985 201,140.9738658311478 204,142.75920605556857 207,144.4747796515969 210,146.15759590640027 213,147.84290937136868 216,149.562768034278 219,151.3446609678411 222,153.21030445587087 225,155.17460193313426 228,157.24480847319694 231,159.41992513762298 234,161.69034239832902 237,164.0377452187756 240,166.4352853987005 243,168.8480196302914 246,171.2336045648988 249,173.54323323262568 252,175.72279057193066 255,177.71419978325198 258,179.45692587675666 261,180.88959827944853 264,181.9517108199353 267,182.58535491510236 270,182.73694041033065 273,182.35885831409826 276,181.41104062993884 279,179.86237460529244 282,177.6919319400784 285,174.8899777520314 288,171.45872927893353 291,167.4128402840248 294,162.77959377359818 297,157.59879277155966 300,151.92234634801267 303,145.81355568255697 306,139.3461124688159 309,132.60282924623144 312,125.67412809536782 315,118.65632038074108 318,111.6497157118306 321,104.75660287801533 324,98.07914907815872 327,91.71726621680779 330,85.76649431005976 333,80.31595209771177 336,75.44640378694614 339,71.22848847938504 342,67.72115531052143 345,64.97034273948894 348,63.00793487565553 351,61.85102134843861 354,61.501480170630984 357,61.94589548310752 360,63.155814182686385 363,65.08833741623197 366,67.68703496769234 369,70.88316286449425 372,74.59715727363051 375,78.74037112348947 378,83.21701403778121 381,87.92625124678769 384,92.76441327012505 387,97.627265440399 390,102.41228482683566 393,107.02089186096424 396,111.36058497094363 399,115.34692877467728 402,118.90534981169995 405,121.97269832826292 408,124.49854016040405 411,126.44614915305384 414,127.79317765529537 417,128.53199027132004 420,128.6696540388479 423,128.22758635861413 426,127.24087011289453 429,125.75725329181151 432,123.83585790292904 435,121.54562979241028 438,118.9635670895746 441,116.1727701546987 444,113.26036003841612 447,110.3153154515834 450,107.42628002632443 453,104.67939218102181 456,102.15618917368107 459,99.93163495951318 462,98.07231831013064 465,96.63486338277539 468,95.66458965479515 471,95.19445199179609 474,95.24428474925469 477,95.82036638592528 480,96.91531327534419"
+                fill="none"
+                stroke="#ebeaff"
+                stroke-width="1.8"
+              />
+              <polyline
+                points="0,95.2910054002308 3,96.09716666666223 6,97.4244017478648 9,99.235996129356 12,101.48257486627391 15,104.10328692787535 18,107.02726361916145 21,110.17531646423372 24,113.46183423861066 27,116.79683411170954 30,120.08811821987138 33,123.24348452204056 36,126.17293955323207 39,128.7908607139182 42,131.0180570143957 45,132.7836796993545 48,134.02693784672755 51,134.69857877566025 54,134.76209879428345 57,134.19465632897027 60,132.98766664331217 63,131.1470650018441 66,128.69323307387506 69,125.66059141312283 72,122.09686879367038 75,118.0620668392767 78,113.62714556601466 81,108.87246199434051 84,103.88599971907102 87,98.76143211750936 90,93.59606561370974 93,88.48871201337181 96,83.53754032014538 99,78.83795861090681 102,74.48057548584782 105,70.54928835023539 108,67.11954238905773 111,64.25679965188372 114,62.01525228708965 117,60.436807788777614 120,59.55036730207432 123,59.3714107442251 126,59.90189492217783 129,61.130463150865 132,63.03295729059112 135,65.57321581431626 138,68.70413466608059 141,72.3689614481597 144,76.50278802838108 147,81.03420212202816 150,85.88705488339177 153,90.98229912295359 156,96.2398515022417 159,101.58043197529679 162,106.92733483945969 165,112.20808799534856 168,117.35596033434346 171,122.31128148257467 174,127.02254331956523 177,131.44725862179578 180,135.55255870270804 183,139.31551886280914 186,142.72320764819244 189,145.77246315894087 192,148.46940676551694 195,150.82871140003988 198,152.8726479172261 201,154.6299387062271 204,156.13445263580218 207,157.42377940758195 210,158.53772437536443 213,159.51676678800584 216,160.40052518282351 219,161.22627327766835 222,162.02754819440477 225,162.8328902348869 228,163.66474979103558 231,164.53859239788812 234,165.46222755091077 237,166.43538084563568 240,167.44952241528435 243,168.48795771026124 246,169.5261795610572 249,170.53247337648844 252,171.46876043546823 255,172.2916577110194 258,172.95372668903673 261,173.40487836684346 264,173.59389717574797 267,173.47004308442288 270,172.98468869878369 273,172.09294684547967 276,170.75524394833883 279,168.93879548915646 282,166.61894196568795 285,163.78030697120815 288,160.4177432443492 291,156.53703767203498 294,152.1553521457401 297,147.3013837253223 300,142.01523459204208 303,136.3479895972915 306,130.36100665208588 309,124.12493256706854 312,117.71846405734685 315,111.22688029047049 318,104.74037940920222 321,98.35225674801941 324,92.15696684669973 327,86.24811473115165 330,80.7164241910973 333,75.64773187385322 336,71.1210558997859 339,67.20678638437582 342,63.96504275059061 345,61.44423908926064 348,59.679894158331415 351,58.69371701435088 354,58.4929928748827 357,59.070286772516795 360,60.40347505000969 363,62.45610694433724 366,65.17809060540196 369,68.50669008619664 372,72.36781231712668 375,76.67755602324902 378,81.3439881336935 381,86.26910762648255 384,91.35095208902311 387,96.48579867164254 390,101.57040865988245 393,106.50426365409008 396,111.1917413557694 399,115.5441802223391 402,119.4817847379264 405,122.93532670017804 408,125.84760265574627 411,128.17461331752702 414,129.88643732850494 417,130.9677789433096 420,131.41817690577503 423,131.25186982295253 426,130.49732147931422 429,129.19641760233569 432,127.4033533869813 435,125.18323842304821 438,122.61045236816054 441,119.76679060823525 444,116.73944410367969 447,113.61886151360096 450,110.49654442794662 453,107.46282805298763 456,104.6046999528979 459,102.00370844405738 462,99.7340099945499 465,97.86060155474509 468,96.43777922019731 471,95.5078591164088 474,95.10019003127474 477,95.2304802608489 480,95.90045354982432"
+                fill="none"
+                stroke="#f0eaff"
+                stroke-width="1.8"
+              />
+              <polyline
+                points="0,95.00948338789041 3,95.37955221832499 6,96.28331274203052 9,97.69249829105988 12,99.56567723487268 15,101.84923551511795 18,104.47865284758576 21,107.38004282642771 24,110.4719208135601 27,113.66715800572494 30,116.87507557664595 33,120.00362940153789 36,122.96163366848049 39,125.66097071951467 42,128.01873476718433 45,129.95925869226127 48,131.41597590755313 51,132.33307320332665 54,132.66689547627956 57,132.3870691648002 60,131.47731792442346 63,129.93595141573985 66,127.77601586423862 69,125.02510309860126 72,121.72482288565563 75,117.92995136006235 78,113.70727600186092 81,109.13416476049207 84,104.29689338782758 87,99.28877067001582 90,94.20810590425427 93,89.15606654158667 96,84.23447632680599 99,79.54360545651996 102,75.18000422135648 105,71.234430303646 108,67.78991740354098 111,64.9200292296347 114,62.687338207666 117,61.14216265116086 120,60.32158974158387 123,60.248804642358024 126,60.932738595459035 129,62.36804110625955 132,64.53537350290775 135,67.402013453012 138,70.92275262147528 141,75.04106273949071 144,79.69049909383389 147,84.79630498876605 150,90.27717621071072 153,96.04714104534197 156,102.01750903853467 159,108.09884050928386 162,114.20288883731112 165,120.24446875381625 168,126.14320622423455 171,131.82512896177494 174,137.2240610578179 177,142.2827905432448 180,146.95398476510366 183,151.200835119276 186,154.99741975142223 189,158.32878014504112 192,161.19071487132683 195,163.58930099431763 198,165.54016052441116 201,167.0674957200568 204,168.20292279072845 207,168.98413851051856 210,169.4534582878309 213,169.6562672532982 216,169.6394278519044 219,169.44968821095057 222,169.13213518659973 225,168.72873448122385 228,168.27699761367978 231,167.80881188484105 234,167.34946490723212 237,166.9168898801156 240,166.52115173014204 243,166.1641876600025 246,165.83980872378004 249,165.5339619569646 252,165.22524551464502 255,164.88566239602895 258,164.48159183489483 261,163.97495148197058 264,163.3245182508388 267,162.4873712802854 270,161.42041699831614 273,160.08195384744585 276,158.43323291194363 279,156.43997051193173 282,154.07376980394045 285,151.3134105307528 288,148.14596924434957 291,144.56773650616307 294,140.58490264473494 297,136.2139894952664 300,131.4820120116402 303,126.426360566261 306,121.09440196140233 309,115.54280448485686 312,109.83659956662103 315,104.0479995477722 318,98.25499757945292 321,92.53978156154913 324,86.98699915475282 327,81.6819151225683 330,76.70850547003127 333,72.14753495708253 336,68.07466551763247 339,64.55864288016696 342,61.65960726177207 345,59.42757142398408 348,57.90110569429641 351,57.10626485765522 354,57.05578621967331 357,57.748581772381414 360,59.16954040857016 363,61.28964870245056 366,64.06643108446309 369,67.44470247572825 372,71.35761880449186 375,75.72800349233961 378,80.46992115432731 381,85.49046357538428 384,90.6917076604846 387,95.97280064360244 390,101.23212449274051 393,106.36948925184956 396,111.28830407362261 399,115.89767494876162 402,120.11437962579154 405,123.86467290886442 408,127.08587935760089 411,129.7277353029909 414,131.75344792080423 417,133.140445729666 420,133.88080214590886 423,133.98132145649552 426,133.46328457798677 429,132.3618600598488 432,130.72519376809498 435,128.6131983565304 438,126.09607081107997 441,123.25257286299438 444,120.16811475037447 447,116.93268752566394 450,113.63869274416524 453,110.37872083613297 456,107.24333070193117 459,104.31888304541897 462,101.68547867517213 465,99.41505048712037 468,97.56965415642584 471,96.19999780018819 474,95.34424514140991 477,95.0271201476353 480,95.25933389391528"
+                fill="none"
+                stroke="#f5eaff"
+                stroke-width="1.8"
+              />
+            </svg>
+            <h3>Audio to Desmos ↗</h3>
             <p>
-              Day to day, that&rsquo;s ESP32 on PlatformIO with the Arduino framework in
-              C/C++, editing in Zed or VS&nbsp;Code — with enclosures modeled in
-              FreeCAD and printed on the bench.
-            </p>
-            <p class="about-callout">
-              <span class="led led-green" aria-hidden="true"></span>
-              Open to robotics clubs, engineering internships, and open-source hardware projects.
-            </p>
-          </div>
-
-          <div class="hobby-grid" data-reveal>
-            <h3 class="hobby-title">// outside of builds</h3>
-            <div class="hobby-cards">
-              <div class="hobby-card">
-                <span class="hobby-icon" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="5.5" cy="17" r="3.2"/><circle cx="18.5" cy="17" r="3.2"/><path d="M5.5 17 9 9h6l3.5 8M9 9 7.5 5.5H10M12.5 17 9 9"/></svg>
-                </span>
-                <div><h4>Mountain Biking</h4><p>Bay Area trails</p></div>
-              </div>
-              <div class="hobby-card">
-                <span class="hobby-icon" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="16" r="4"/><path d="M11 13 20 4M18 3l3 3M16.5 6.5l1.5 1.5"/></svg>
-                </span>
-                <div><h4>Guitar</h4><p>Acoustic &amp; electric</p></div>
-              </div>
-              <div class="hobby-card">
-                <span class="hobby-icon" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="9" width="18" height="11" rx="2"/><path d="M3 9l2-5 14 2-2 3M7.5 4.6 9 8M12 5.3 13.5 8.5"/><path d="m10.5 13 4.5 2.5-4.5 2.5v-5Z" fill="currentColor" stroke="none"/></svg>
-                </span>
-                <div><h4>Video Editing</h4><p>Bikes, builds, projects</p></div>
-              </div>
-              <div class="hobby-card">
-                <span class="hobby-icon" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M9 20h6M12 16v4"/><circle cx="17.5" cy="7.5" r="0.6" fill="currentColor"/></svg>
-                </span>
-                <div><h4>PC Hardware</h4><p>Building &amp; tweaking</p></div>
-              </div>
-            </div>
-          </div>
+              I built a browser tool that breaks a short audio clip into
+              frequencies and turns them into a handful of equations you can
+              graph in Desmos.
+            </p></a
+          >
         </div>
-      </div>
-    </section>
-
-    <!-- ══════════ CONTACT ══════════ -->
-    <section class="section contact" id="contact" aria-labelledby="contact-title">
-      <div class="container contact-inner">
-        <p class="section-label" data-reveal>// 04 — get in touch</p>
-        <h2 class="contact-title" id="contact-title" data-reveal>
-          Let&rsquo;s build<br /><em>something real.</em>
-        </h2>
-        <p class="contact-sub" data-reveal>
-          Open to internships, robotics teams, and open-source hardware.
-          If you&rsquo;re building something real, my inbox is open.
+        <h2>Hardware projects</h2>
+        <p>Earlier work with microcontrollers, displays and 3D printing.</p>
+        <details>
+          <summary>Spotify Album Art Display<small>ESP32 · C++</small></summary>
+          <p>
+            I wrote firmware to fetch the current track from Spotify and draw
+            its cover on a round 240 × 240 display. The ESP32 handles token
+            refresh and JPEG decoding. The physical build and enclosure are
+            still ahead.
+            <a href="https://github.com/skornuta/spotify-album-cover"
+              >View source ↗</a
+            >
+          </p>
+        </details>
+        <details>
+          <summary>ESP32 Multi-Tool<small>RadioLib · I²C</small></summary>
+          <p>
+            A work in progress with a four-button menu, a 16 × 2 LCD and an
+            infrared receiver. A CC1101 radio reports signal strength in real
+            time. I can switch individual modules on and off at compile time.
+            <a href="https://github.com/skornuta/new-flipper">View source ↗</a>
+          </p>
+        </details>
+        <details>
+          <summary>Addressable LED Strip<small>FastLED · C</small></summary>
+          <p>
+            I drove a WS2812B strip from an ESP32 and worked through how color
+            channel order and pulse width affect the colors and brightness of
+            each LED.
+            <a href="https://github.com/skornuta/led-tricks">View source ↗</a>
+          </p>
+        </details>
+        <details>
+          <summary>Enclosure Design<small>FreeCAD · FDM</small></summary>
+          <p>
+            I model parametric cases for my electronics and export STL files for
+            printing. One ongoing design is a housing for the round display in
+            the Spotify project.
+          </p>
+        </details>
+      </section>
+      <section id="about">
+        <h2>About me</h2>
+        <p>
+          I started with physical builds, wiring up ESP32 boards, writing
+          firmware in C and C++, and designing cases in FreeCAD.
         </p>
-        <div class="contact-ctas" data-reveal>
-          <a class="btn btn-primary btn-lg magnetic" href="mailto:kornutastanislaw@gmail.com">
-            kornutastanislaw@gmail.com
-          </a>
-          <a class="btn btn-ghost btn-lg magnetic" href="https://github.com/skornuta" target="_blank" rel="noopener noreferrer">
-            <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55v-2.15c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.69 1.25 3.35.96.1-.75.4-1.25.73-1.54-2.55-.29-5.23-1.28-5.23-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.58.23 2.75.11 3.04.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.25 5.67.41.35.78 1.05.78 2.13v3.16c0 .31.21.67.8.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
-            github.com/skornuta
-          </a>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <!-- ══════════ FOOTER ══════════ -->
-  <footer class="site-footer">
-    <div class="container footer-inner">
-      <p class="footer-copy">&copy; <span data-year>2026</span> Stas Kornuta</p>
-      <p class="footer-note" aria-hidden="true">// designed &amp; built end-to-end — SF Bay Area</p>
-      <a class="footer-top" href="#top">Back to top <span aria-hidden="true">&uarr;</span></a>
+        <p>
+          These days I spend most of my project time on AI. I’m also getting
+          started with Swift and SwiftUI. One question I’d like to explore
+          through vulnerability research is how software behaves when it
+          receives inputs its developers didn’t expect.
+        </p>
+        <p>
+          Away from the keyboard, I ride Bay Area trails, play guitar and edit
+          videos.
+        </p>
+      </section>
+      <section id="contact">
+        <h2>Get in touch</h2>
+        <p>I’m open to internships and collaborations.</p>
+        <a href="mailto:kornutastanislaw@gmail.com"
+          >kornutastanislaw@gmail.com ↗</a
+        >
+      </section>
+      <footer>
+        <a href="https://github.com/skornuta">GitHub ↗</a
+        ><a href="#top">Back to top ↑</a>
+      </footer>
     </div>
-  </footer>
-
-  <noscript>
-    <style>
-      [data-reveal] { opacity: 1 !important; transform: none !important; }
-      .boot-log li { opacity: 1 !important; }
-      .cursor-glow, .scroll-cue-line { display: none !important; }
-    </style>
-  </noscript>
-  <script src="script.js" defer></script>
-</body>
+  </body>
 </html>

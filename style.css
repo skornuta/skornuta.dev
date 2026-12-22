@@ -1,0 +1,298 @@
+@font-face {
+  font-family: Manrope;
+  src: url(font.woff2);
+  font-weight: 200 800;
+  font-display: swap;
+}
+* {
+  box-sizing: border-box;
+}
+html {
+  scroll-behavior: smooth;
+}
+body {
+  margin: 0;
+  color: #102540;
+  font:
+    550 16px/1.6 Manrope,
+    Arial,
+    sans-serif;
+}
+a {
+  text-decoration: none;
+  color: inherit;
+}
+a:hover,
+summary:hover,
+span,
+#contact a {
+  color: #225fd3;
+}
+.cover {
+  position: relative;
+  isolation: isolate;
+  background: linear-gradient(#cce6ff, #f5faff 62%, #7aaada);
+  min-height: max(720px, 100svh);
+}
+canvas {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+}
+header,
+main,
+.content {
+  width: min(84%, 1220px);
+  margin: auto;
+}
+header,
+nav,
+.github,
+.location,
+.actions,
+.actions a,
+footer,
+summary {
+  display: flex;
+  align-items: center;
+}
+header,
+footer {
+  justify-content: space-between;
+}
+header {
+  height: 104px;
+  font-size: 15px;
+  font-weight: 700;
+}
+.logo {
+  font-size: 36px;
+  letter-spacing: -3px;
+  font-weight: 800;
+  line-height: 1;
+}
+nav {
+  gap: 42px;
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+}
+.github {
+  gap: 9px;
+}
+.github svg {
+  width: 21px;
+  height: 21px;
+}
+main {
+  padding: clamp(75px, calc(32svh - 158px), 250px) 0 245px;
+}
+.location {
+  gap: 7px;
+  font-size: 15px;
+  color: #395777;
+  font-weight: 650;
+}
+h1,
+h2,
+p {
+  margin: 0;
+}
+h1 {
+  font-size: clamp(64px, 7.6vw, 122px);
+  letter-spacing: -0.078em;
+  line-height: 1.12;
+  margin: 16px 0 23px -0.055em;
+  font-weight: 800;
+}
+p {
+  color: #405573;
+  font-size: clamp(18px, 1.52vw, 23px);
+  letter-spacing: -0.02em;
+  max-width: 26em;
+}
+.actions {
+  gap: 28px;
+  margin-top: 36px;
+  font-size: 15px;
+  font-weight: 700;
+}
+.actions a {
+  gap: 13px;
+}
+.actions a:first-child {
+  background: #102540;
+  color: white;
+  border-radius: 30px;
+  padding: 14px 24px;
+}
+.actions a:first-child:hover {
+  background: #225fd3;
+}
+i {
+  font: 20px Arial;
+}
+.content {
+  max-width: 1000px;
+}
+.content section {
+  padding: 90px 0;
+  border-bottom: 1px solid #dce5ef;
+}
+h2 {
+  font-size: clamp(38px, 5vw, 62px);
+  letter-spacing: -0.065em;
+  line-height: 1.2;
+}
+.content p {
+  max-width: 36em;
+  margin: 20px 0;
+  font-size: 19px;
+}
+details {
+  border-bottom: 1px solid #dce5ef;
+}
+details:first-of-type {
+  margin-top: 46px;
+  border-top: 1px solid #dce5ef;
+}
+summary {
+  cursor: pointer;
+  list-style: none;
+  padding: 25px 0;
+  font-size: clamp(19px, 2vw, 27px);
+  letter-spacing: -0.04em;
+  font-weight: 700;
+}
+summary::-webkit-details-marker {
+  display: none;
+}
+small {
+  margin-left: auto;
+  font-size: 15px;
+  color: #526881;
+  letter-spacing: 0;
+  font-weight: 550;
+}
+summary:after {
+  content: "+";
+  margin-left: 28px;
+  font: 26px Arial;
+}
+details[open] summary:after {
+  content: "−";
+}
+details p {
+  margin-top: 0 !important;
+}
+#contact a {
+  font-size: clamp(17px, 3vw, 30px);
+  letter-spacing: -0.035em;
+}
+footer {
+  padding: 38px 0;
+}
+@media (max-width: 720px) {
+  header,
+  main,
+  .content {
+    width: 89%;
+  }
+  header {
+    font-size: 13px;
+    height: 78px;
+  }
+  nav {
+    gap: 17px;
+  }
+  .logo {
+    font-size: 29px;
+  }
+  .github b,
+  small {
+    display: none;
+  }
+  h1 {
+    font-size: 13vw;
+    margin: 18px 0;
+  }
+  main {
+    padding: 14svh 0 260px;
+  }
+  .intro p {
+    font-size: 17px;
+    max-width: 23em;
+  }
+  .location {
+    font-size: 13px;
+  }
+  .actions {
+    font-size: 14px;
+    gap: 18px;
+    margin-top: 26px;
+  }
+  .actions a {
+    gap: 7px;
+  }
+  .actions a:first-child {
+    padding: 12px 17px;
+  }
+  summary {
+    justify-content: space-between;
+  }
+  .content section {
+    padding: 60px 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+h1 {
+  word-spacing: 0.055em;
+}
+.work {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4%;
+  margin: 38px 0 80px;
+}
+.work svg {
+  display: block;
+  width: 100%;
+  border-radius: 16px;
+  background: #e3f1ff;
+}
+.work a + a svg {
+  background: #1d5086;
+}
+h3 {
+  font-size: clamp(21px, 2vw, 27px);
+  letter-spacing: -0.045em;
+  margin: 20px 0 0;
+}
+.work a p {
+  font-size: 17px;
+  margin: 9px 0;
+}
+details a {
+  color: #225fd3;
+  white-space: nowrap;
+}
+a:focus-visible,
+summary:focus-visible {
+  outline: 3px solid #225fd3;
+  outline-offset: 4px;
+}
+@media (max-width: 760px) {
+  .work {
+    grid-template-columns: 1fr;
+    gap: 30px;
+    margin-bottom: 55px;
+  }
+  main {
+    padding-top: clamp(58px, calc(40svh - 220px), 128px);
+  }
+}

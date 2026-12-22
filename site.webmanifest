@@ -1,12 +1,16 @@
 {
-  "name": "Stas Kornuta — Embedded Systems & Maker",
+  "name": "Stas Kornuta",
   "short_name": "skornuta.dev",
-  "description": "Embedded systems, 3D design, and code. ESP32 firmware in C/C++, parametric enclosures in FreeCAD, web integrations.",
+  "description": "AI, software and hardware projects by Stas Kornuta.",
   "start_url": "/",
   "display": "browser",
-  "background_color": "#07090b",
-  "theme_color": "#07090b",
+  "background_color": "#ffffff",
+  "theme_color": "#cce6ff",
   "icons": [
-    { "src": "/icon-180.png", "sizes": "180x180", "type": "image/png" }
+    {
+      "src": "/icon-180.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    }
   ]
 }
