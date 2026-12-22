@@ -1,11 +1,11 @@
 {
   "name": "Stas Kornuta",
   "short_name": "skornuta.dev",
-  "description": "AI, software and hardware projects by Stas Kornuta.",
+  "description": "AI, emulation and browser graphics projects by Stas Kornuta.",
   "start_url": "/",
   "display": "browser",
-  "background_color": "#070e1c",
-  "theme_color": "#080e1c",
+  "background_color": "#09090b",
+  "theme_color": "#09090b",
   "icons": [
     {
       "src": "/icon-180.png",

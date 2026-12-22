@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>Stas Kornuta — Developer &amp; maker</title>
+    <title>Stas Kornuta — Systems &amp; AI</title>
     <meta
       name="description"
       content="Stas Kornuta, a developer in the San Francisco Bay Area working with AI, learning iOS development and exploring vulnerability research."
@@ -12,194 +12,480 @@
     <link rel="icon" href="favicon.svg" />
     <link rel="apple-touch-icon" href="icon-180.png" />
     <link rel="manifest" href="site.webmanifest" />
-    <meta name="theme-color" content="#080e1c" />
-    <meta property="og:title" content="Stas Kornuta — Developer &amp; maker" />
+    <meta name="theme-color" content="#09090b" />
+    <meta property="og:title" content="Stas Kornuta — Systems &amp; AI" />
     <meta
       property="og:description"
-      content="GPU memory optimization for VIctory, browser graphics and embedded systems."
+      content="GTA VI emulation, browser graphics and AI projects by Stas Kornuta."
     />
-    <meta property="og:image" content="https://skornuta.dev/og-image.png" />
+    <meta property="og:image" content="https://skornuta.dev/og-image.png?v=3" />
     <meta property="og:url" content="https://skornuta.dev/" />
     <meta name="twitter:card" content="summary_large_image" />
-    <link rel="stylesheet" href="style.css" />
-    <script defer src="landscape.js"></script>
+    <style>
+      @font-face {
+        font-family: Manrope;
+        src: url(font.woff2);
+        font-weight: 200 800;
+        font-display: swap;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        color-scheme: dark;
+        background: #09090b;
+        color: #fafafa;
+        scroll-behavior: smooth;
+      }
+      body {
+        margin: auto;
+        width: min(88%, 1110px);
+        font:
+          550 17px/1.6 Manrope,
+          Arial,
+          sans-serif;
+        letter-spacing: -0.02em;
+      }
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+      a:hover,
+      summary:hover,
+      span {
+        color: #b1a3ff;
+      }
+      header,
+      nav,
+      footer,
+      .buttons,
+      header a,
+      summary,
+      .row {
+        display: flex;
+        align-items: center;
+        gap: 26px;
+      }
+      header,
+      footer,
+      summary,
+      .row {
+        justify-content: space-between;
+      }
+      header {
+        height: 88px;
+        font-size: 15px;
+        font-weight: 700;
+      }
+      header a {
+        gap: 7px;
+      }
+      header svg {
+        width: 22px;
+        height: 22px;
+      }
+      .logo {
+        font-size: 34px;
+        letter-spacing: -0.08em;
+        gap: 0;
+      }
+      #about {
+        position: relative;
+        isolation: isolate;
+        padding: 105px 0 130px;
+      }
+      canvas {
+        position: absolute;
+        width: 45%;
+        height: 100%;
+        right: -3%;
+        top: 0;
+        z-index: -1;
+      }
+      h1,
+      h2,
+      h3,
+      p,
+      figure {
+        margin: 0;
+      }
+      h1 {
+        font-size: clamp(50px, 7.45vw, 94px);
+        line-height: 1.1;
+        letter-spacing: -0.077em;
+        margin: 14px 0 22px;
+      }
+      p {
+        color: #b9b9c3;
+        max-width: 38em;
+      }
+      #about p {
+        width: 53%;
+        font-size: clamp(18px, 1.5vw, 21px);
+        line-height: 1.55;
+      }
+      .location,
+      figcaption {
+        color: #a3a3ae;
+        font-size: 14px;
+      }
+      .location {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+      }
+      .buttons {
+        margin-top: 32px;
+        font-size: 15px;
+        font-weight: 700;
+      }
+      .buttons a:first-child {
+        background: #fafafa;
+        color: #111116;
+        border-radius: 30px;
+        padding: 12px 21px;
+      }
+      .buttons a:first-child:hover {
+        background: #cec5ff;
+      }
+      h2 {
+        font-size: clamp(34px, 4vw, 51px);
+        letter-spacing: -0.06em;
+        line-height: 1.2;
+      }
+      h3 {
+        font-size: clamp(24px, 3vw, 33px);
+        letter-spacing: -0.05em;
+        line-height: 1.25;
+      }
+      article,
+      #interests,
+      #contact,
+      footer {
+        border-top: 1px solid #303036;
+        margin-top: 32px;
+        padding: 42px 0;
+      }
+      article p,
+      #interests p,
+      #contact p {
+        margin: 16px 0 20px;
+      }
+      article a,
+      #contact a {
+        color: #c1b7ff;
+        font-weight: 700;
+      }
+      article a:hover,
+      #contact a:hover {
+        text-decoration: underline;
+      }
+      .feature {
+        display: grid;
+        grid-template-columns: 1.15fr 1fr;
+        gap: 7%;
+        align-items: center;
+      }
+      figure {
+        background: #141417;
+        border: 1px solid #292930;
+        padding: 30px;
+        border-radius: 18px;
+      }
+      strong {
+        font-size: clamp(26px, 3vw, 36px);
+        letter-spacing: -0.05em;
+      }
+      .row {
+        font-size: 15px;
+        color: #dddde3;
+        margin-top: 20px;
+      }
+      .bar {
+        background: #696973;
+        border-radius: 3px;
+        height: 12px;
+        margin: 6px 0 18px;
+      }
+      .reduced {
+        width: 67.86%;
+        background: linear-gradient(100deg, #8372e4, #c5bbff);
+      }
+      details {
+        margin-top: 25px;
+        border-top: 1px solid #27272c;
+      }
+      summary {
+        list-style: none;
+        cursor: pointer;
+        padding-top: 18px;
+        font-weight: 700;
+      }
+      summary::-webkit-details-marker {
+        display: none;
+      }
+      summary:after {
+        content: "+";
+        font: 24px Arial;
+      }
+      details[open] summary:after {
+        content: "−";
+      }
+      details p {
+        font-size: 16px;
+      }
+      #contact a {
+        font-size: clamp(16px, 3vw, 28px);
+      }
+      footer {
+        font-size: 14px;
+      }
+      @media (max-width: 850px) {
+        .feature {
+          display: block;
+        }
+        figure {
+          margin-top: 26px;
+        }
+        header {
+          height: 70px;
+          font-size: 14px;
+          gap: 12px;
+        }
+        nav {
+          gap: 18px;
+        }
+        header b {
+          display: none;
+        }
+        #about {
+          padding: 55px 0 25px;
+          display: flex;
+          flex-direction: column;
+        }
+        h1 {
+          font-size: min(13.1vw, 80px);
+          margin: 12px 0 17px;
+        }
+        #about p {
+          width: 100%;
+          max-width: 31em;
+          font-size: 17px;
+        }
+        canvas {
+          position: static;
+          order: 1;
+          width: 100%;
+          height: clamp(215px, 66vw, 340px);
+          margin: 18px 0;
+        }
+        .buttons {
+          margin-top: 24px;
+          gap: 20px;
+          font-size: 14px;
+        }
+        figure {
+          padding: 20px;
+        }
+        article,
+        #contact {
+          padding: 27px 0;
+          margin-top: 24px;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+      }
+    </style>
   </head>
   <body id="top">
-    <div class="cover">
-      <canvas aria-hidden="true"></canvas>
-      <header>
-        <a href="#top" class="logo" aria-label="Stas Kornuta home"
-          >sk<span>.</span></a
+    <header>
+      <a class="logo" href="#top" aria-label="Stas Kornuta home"
+        >sk<span>.</span></a
+      >
+      <nav>
+        <a href="#projects">Work</a><a href="#interests">Interests</a
+        ><a href="#contact">Contact</a>
+      </nav>
+      <a href="https://github.com/skornuta" aria-label="GitHub"
+        ><svg
+          viewBox="0 0 24 24"
+          width="16"
+          height="16"
+          fill="currentColor"
+          aria-hidden="true"
+          focusable="false"
         >
-        <nav>
-          <a href="#projects">Projects</a><a href="#about">About</a
-          ><a href="#contact">Contact</a>
-        </nav>
-        <a
-          class="github"
-          href="https://github.com/skornuta"
-          aria-label="GitHub"
-        >
+          <path
+            d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55v-2.15c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.69 1.25 3.35.96.1-.75.4-1.25.73-1.54-2.55-.29-5.23-1.28-5.23-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.58.23 2.75.11 3.04.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.25 5.67.41.35.78 1.05.78 2.13v3.16c0 .31.21.67.8.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"
+          /></svg
+        ><b>GitHub</b></a
+      >
+    </header>
+    <main>
+      <section id="about">
+        <div class="location">
           <svg
-            viewBox="0 0 24 24"
             width="16"
             height="16"
-            fill="currentColor"
-            aria-hidden="true"
-            focusable="false"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
           >
-            <path
-              d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55v-2.15c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.69 1.25 3.35.96.1-.75.4-1.25.73-1.54-2.55-.29-5.23-1.28-5.23-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.58.23 2.75.11 3.04.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.25 5.67.41.35.78 1.05.78 2.13v3.16c0 .31.21.67.8.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"
-            />
-          </svg>
-          <b>GitHub ↗</b></a
-        >
-      </header>
-      <main>
-        <section class="intro">
-          <div class="location">
-            <svg
-              width="17"
-              height="17"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="1.8"
-            >
-              <path d="M20 10q0 5-8 12Q4 15 4 10a8 8 0 1 1 16 0Z" />
-              <circle cx="12" cy="10" r="3" /></svg
-            >San Francisco Bay Area
-          </div>
-          <h1>Stas Kornuta<span>.</span></h1>
-          <p>
-            I work on AI and systems software. My memory patches cut VRAM use by
-            about 32% in a 4K test of GTA VI on VIctory.
-          </p>
-          <div class="actions">
-            <a href="#projects">View projects <i>↓</i></a
-            ><a href="#contact">Get in touch <i>↗</i></a>
-          </div>
-        </section>
-      </main>
-    </div>
-    <div class="content">
+            <path d="M20 10q0 5-8 12Q4 15 4 10a8 8 0 1 1 16 0Z" />
+            <circle cx="12" cy="10" r="3" /></svg
+          >San Francisco Bay Area
+        </div>
+        <h1>Stas Kornuta<span>.</span></h1>
+        <p>
+          I work on AI, emulation and browser graphics. Lately I’ve been getting
+          into iOS development and the security behind Nintendo Switch 2 and iOS
+          jailbreaking.
+        </p>
+        <div class="buttons">
+          <a href="#projects">See my work ↓</a
+          ><a href="#contact">Get in touch ↗︎</a>
+        </div>
+        <canvas aria-hidden="true"></canvas>
+      </section>
       <section id="projects">
-        <h2>Selected projects</h2>
-
+        <h2>Selected work</h2>
         <article>
-          <h3>VIctory memory stack</h3>
           <div class="feature">
             <div>
+              <h3>Running GTA VI with less VRAM</h3>
               <p>
-                I wrote 27 opt-in patches for VIctory, an Xbox emulator. One
-                change lets 256-byte allocations share a 64 KiB buffer instead
-                of reserving a whole buffer each.
+                I wrote 27 patches for VIctory, an Xbox emulator. In my 4K test,
+                they freed up about 4 GB of video memory without changing what
+                the emulator drew.
               </p>
               <p>
-                Developers ported parts of the series to
+                Other developers brought parts of my work into
                 <a
                   href="https://github.com/computermakemegta6/VIctory-BigCheese/commit/6997c2e5c5645bf267b39e19ee25a0ae0306ed86"
                   >BigCheese</a
-                >
-                and
+                >,
                 <a
                   href="https://github.com/CertifiedCereal/VIctory-foxhound-3080/commit/c07681369b49121f57ecbc341f6342437d7fbf59"
                   >Foxhound 3080</a
-                >.
+                >
+                and
                 <a
                   href="https://github.com/Arthiyart/VIctoryART/commit/56b83a21b2585d3577e13e008cede4c0d5efd520"
                   >VIctoryART</a
-                >
-                picked up changes through VIctory-NVIDIA.
+                >.
               </p>
               <a href="https://github.com/skornuta/victory-memory-stack"
-                >Patches and benchmarks ↗</a
+                >View the patches ↗︎</a
               >
             </div>
             <figure>
-              <strong>VRAM usage at 4K</strong>
-              <div>Original <b>~12.6 GB</b></div>
+              <strong>32% less VRAM</strong>
+              <div class="row">Before <b>~12.6 GB</b></div>
               <div class="bar"></div>
-              <div>Patched <b>8.55 GB</b></div>
+              <div class="row">After <b>8.55 GB</b></div>
               <div class="bar reduced"></div>
               <figcaption>
-                GTA VI · Series X mode · RTX 5080<br />Three minutes into the
-                first area with warm caches.
+                RTX 5080 · 4K · Series X mode<br />Measured three minutes into
+                the first area with warm shader and pipeline caches.
               </figcaption>
             </figure>
           </div>
+          <details>
+            <summary>What caused the stutter?</summary>
+            <p>
+              Walking around in GTA VI could stall a frame for half a second.
+              When memory ran low, the emulator discarded upload buffers every
+              second, then had to rebuild them. I changed the NVIDIA build to
+              reuse those buffers and added a log that shows what each slow
+              frame waited for.
+            </p>
+            <a href="https://github.com/skornuta/victory-stas"
+              >Explore the NVIDIA build ↗︎</a
+            >
+          </details>
         </article>
         <article>
-          <h3>VIctory for 32 GB PCs</h3>
+          <h3>Rebuilding Geometry Dash for the web</h3>
           <p>
-            I tracked down a stutter that happened while walking in GTA VI.
-            Under memory pressure, the emulator kept discarding and rebuilding
-            upload buffers. I changed how it reuses them and added a report that
-            shows what each slow frame waited for.
-          </p>
-          <a href="https://github.com/skornuta/victory-stas"
-            >Explore the NVIDIA build ↗</a
-          >
-        </article>
-        <article>
-          <h3>Geometry Dash in the browser</h3>
-          <p>
-            I built an unofficial browser port in TypeScript and WebGL2. I
-            measured movement in the original game to tune the physics, then
-            added support for online levels. Some community levels still have
-            rendering issues.
+            A jump can look right and still feel wrong. I measured movement in
+            the original game and used that data to tune the physics in my
+            unofficial TypeScript and WebGL2 port. It runs the main levels in a
+            browser and supports online levels.
           </p>
           <a href="https://github.com/skornuta/geometry-web-dash"
-            >View the engine ↗</a
+            >View the code ↗︎</a
           >
+          <details>
+            <summary>What’s still in progress?</summary>
+            <p>
+              I’m fine-tuning how the robot and UFO move. Some community levels
+              also use effects that the browser renderer doesn’t handle
+              correctly yet.
+            </p>
+          </details>
         </article>
-        <h2>Hardware projects</h2>
-        <details>
-          <summary>Spotify Album Art Display<small>ESP32 · C++</small></summary>
-          <p>
-            I wrote firmware to fetch the current track from Spotify and draw
-            its cover on a round 240 × 240 display. The ESP32 handles token
-            refresh and JPEG decoding. The physical build and enclosure are
-            still ahead.
-            <a href="https://github.com/skornuta/spotify-album-cover"
-              >View source ↗</a
-            >
-          </p>
-        </details>
-        <details>
-          <summary>ESP32 Multi-Tool<small>RadioLib · I²C</small></summary>
-          <p>
-            A work in progress with a four-button menu, a 16 × 2 LCD and an
-            infrared receiver. A CC1101 radio reports signal strength in real
-            time. I can switch individual modules on and off at compile time.
-            <a href="https://github.com/skornuta/new-flipper">View source ↗</a>
-          </p>
-        </details>
       </section>
-      <section id="about">
-        <h2>About me</h2>
+      <section id="interests">
+        <h2>What I’m exploring</h2>
         <p>
-          I started by wiring up ESP32 boards and writing firmware in C and C++.
-          That habit of working within tight memory limits came in handy when I
-          started optimizing emulators.
+          AI takes up most of my project time these days. I’m also learning
+          Swift and SwiftUI to build my first iOS apps.
         </p>
         <p>
-          Most of my time now goes into AI. I’m also learning iOS development
-          with Swift and SwiftUI, and I want to get into vulnerability research.
+          I want to understand how each platform decides which code it trusts
+          and learn how security researchers find and report vulnerabilities.
         </p>
-        <p>Outside of programming, I ride mountain bikes on Bay Area trails.</p>
       </section>
       <section id="contact">
         <h2>Get in touch</h2>
         <p>I’m open to internships and collaborations.</p>
         <a href="mailto:kornutastanislaw@gmail.com"
-          >kornutastanislaw@gmail.com ↗</a
+          >kornutastanislaw@gmail.com ↗︎</a
         >
       </section>
-      <footer>
-        <a href="https://github.com/skornuta">GitHub ↗</a
-        ><a href="#top">Back to top ↑</a>
-      </footer>
-    </div>
+    </main>
+    <footer>
+      <a href="https://github.com/skornuta">GitHub ↗︎</a
+      ><a href="#top">Back to top ↑</a>
+    </footer>
+    <script>
+      const canvas = document.querySelector("canvas");
+      const ctx = canvas.getContext("2d");
+      function draw() {
+        const w = canvas.clientWidth,
+          h = canvas.clientHeight,
+          d = Math.min(devicePixelRatio, 2);
+        canvas.width = w * d;
+        canvas.height = h * d;
+        const scale = Math.min(w, h) * 0.145 * d;
+        ctx.setTransform(scale, 0, 0, scale, w * d * 0.5, h * d * 0.5);
+        const { sin, cos, PI } = Math;
+        const rings = [];
+        for (let i = 0; i < 280; i++) {
+          const t = (i * 2 * PI) / 280,
+            r = 2 + 0.78 * cos(3 * t);
+          const x = r * cos(2 * t),
+            y = r * sin(2 * t),
+            z = sin(3 * t);
+          rings.push({ x, y: y * 0.81 - z * 0.59, z: y * 0.59 + z * 0.81, t });
+        }
+        rings.sort((a, b) => a.z - b.z);
+        for (const { x, y, z, t } of rings) {
+          const light = 67 + z * 9 + 10 * cos(5 * t);
+          ctx.beginPath();
+          ctx.ellipse(x, y, 0.63, 0.54, t, 0, 2 * PI);
+          ctx.fillStyle = "#09090b";
+          ctx.fill();
+          ctx.lineWidth = 0.018;
+          ctx.strokeStyle = "hsl(251 90% " + light + "%)";
+          ctx.stroke();
+        }
+      }
+      new ResizeObserver(draw).observe(canvas);
+    </script>
   </body>
 </html>
