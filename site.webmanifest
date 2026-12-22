@@ -4,8 +4,8 @@
   "description": "AI, software and hardware projects by Stas Kornuta.",
   "start_url": "/",
   "display": "browser",
-  "background_color": "#ffffff",
-  "theme_color": "#cce6ff",
+  "background_color": "#070e1c",
+  "theme_color": "#080e1c",
   "icons": [
     {
       "src": "/icon-180.png",

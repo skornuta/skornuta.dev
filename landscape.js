@@ -12,7 +12,24 @@ function paint() {
   const mobile = w < 960;
   const sunX = w * 0.795,
     sunY = h * (mobile ? 0.69 : 0.437);
-  const radius = Math.min(w, h) * (mobile ? Math.min(0.095, 0.069 * h / w) : 0.078);
+  const radius =
+    Math.min(w, h) * (mobile ? Math.min(0.095, (0.069 * h) / w) : 0.078);
+  const savedSeed = seed;
+  for (let n = 0; n < (w * h) / 2800; n++) {
+    ctx.globalAlpha = 0.15 + random() * 0.7;
+    ctx.fillStyle = "#d5eaff";
+    ctx.beginPath();
+    ctx.arc(
+      random() * w,
+      random() * h * 0.68,
+      0.3 + random() ** 3,
+      0,
+      Math.PI * 2,
+    );
+    ctx.fill();
+  }
+  ctx.globalAlpha = 1;
+  seed = savedSeed;
   const glow = ctx.createRadialGradient(
     sunX,
     sunY,
@@ -21,54 +38,54 @@ function paint() {
     sunY,
     radius * 4,
   );
-  glow.addColorStop(0, "#fff4d9dd");
-  glow.addColorStop(1, "#fff4d900");
+  glow.addColorStop(0, "#9dc9ff80");
+  glow.addColorStop(1, "#9dc9ff00");
   ctx.fillStyle = glow;
   ctx.fillRect(0, 0, w, h);
-  ctx.fillStyle = "#fffdf4";
+  ctx.fillStyle = "#e5f3ff";
   ctx.beginPath();
   ctx.arc(sunX, sunY, radius, 0, 2 * Math.PI);
   ctx.fill();
   const layers = [
     [
       [0.68, 0.72, 0.73, 0.72, 0.67, 0.64, 0.55, 0.49, 0.53, 0.418, 0.46],
-      "#aecfea",
-      "#f3faff",
+      "#53699d",
+      "#9799bf",
     ],
     [
       [0.71, 0.74, 0.76, 0.745, 0.73, 0.69, 0.63, 0.59, 0.57, 0.54, 0.48],
-      "#91b9df",
-      "#e4f4ff",
+      "#40598b",
+      "#777fb0",
     ],
     [
       [0.75, 0.79, 0.8, 0.78, 0.77, 0.73, 0.7, 0.65, 0.63, 0.58, 0.54],
-      "#699bcb",
-      "#d9eeff",
+      "#314877",
+      "#7284b4",
     ],
     [
       [0.73, 0.76, 0.81, 0.835, 0.84, 0.8, 0.74, 0.72, 0.69, 0.64, 0.63],
-      "#5286b8",
-      "#c1dff7",
+      "#263e6c",
+      "#586e99",
     ],
     [
       [0.76, 0.81, 0.84, 0.875, 0.88, 0.84, 0.83, 0.79, 0.76, 0.72, 0.665],
-      "#32699e",
-      "#95c4e5",
+      "#1c335a",
+      "#465c89",
     ],
     [
       [0.79, 0.84, 0.855, 0.91, 0.94, 0.93, 0.89, 0.87, 0.82, 0.78, 0.73],
-      "#26517e",
-      "#699ecd",
+      "#122747",
+      "#2c4166",
     ],
     [
       [0.83, 0.86, 0.91, 0.93, 0.985, 1, 0.97, 0.91, 0.9, 0.84, 0.795],
-      "#163958",
-      "#386695",
+      "#0c1931",
+      "#142648",
     ],
     [
       [0.89, 0.934, 0.95, 1, 1.04, 1.1, 1.035, 0.98, 0.94, 0.925, 0.86],
-      "#0e2743",
-      "#16385a",
+      "#080f20",
+      "#070e1c",
     ],
   ];
   layers.forEach(([points, top, bottom], i) => {
@@ -120,7 +137,7 @@ function paint() {
       ctx.fill();
     }
   });
-  ctx.fillStyle = "#25476b";
+  ctx.fillStyle = "#071226";
   for (const [dx, dy, s, angle] of [
     [-1.9, -0.94, 1, 0.19],
     [-1.22, -1.43, 0.68, -0.19],
