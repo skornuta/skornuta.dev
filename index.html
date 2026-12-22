@@ -3,22 +3,22 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>Stas Kornuta — Geometry Web &amp; iOS</title>
+    <title>Stas Kornuta — Software Developer</title>
     <meta
       name="description"
-      content="Stas Kornuta, a developer in the San Francisco Bay Area who built Geometry Web and is starting out in iOS development and vulnerability research."
+      content="Software developer focused on iOS, systems performance and vulnerability research. Selected open-source contributions, technical skills and contact information."
     />
     <link rel="canonical" href="https://skornuta.dev/" />
     <link rel="icon" href="favicon.svg" />
     <link rel="apple-touch-icon" href="icon-180.png" />
     <link rel="manifest" href="site.webmanifest" />
     <meta name="theme-color" content="#09090b" />
-    <meta property="og:title" content="Stas Kornuta — Geometry Web &amp; iOS" />
+    <meta property="og:title" content="Stas Kornuta — Software Developer" />
     <meta
       property="og:description"
-      content="Creator of Geometry Web. Starting out in iOS development and vulnerability research in the jailbreak community."
+      content="Software developer focused on iOS, systems performance and vulnerability research. Selected open-source contributions, technical skills and contact information."
     />
-    <meta property="og:image" content="https://skornuta.dev/og-image.png?v=4" />
+    <meta property="og:image" content="https://skornuta.dev/og-image.png?v=5" />
     <meta property="og:url" content="https://skornuta.dev/" />
     <meta name="twitter:card" content="summary_large_image" />
     <style>
@@ -298,6 +298,114 @@
           scroll-behavior: auto;
         }
       }
+      dl {
+        display: grid;
+        grid-template-columns: 1fr 2.2fr;
+        gap: 16px;
+        margin: 32px 0;
+      }
+      dt {
+        font-weight: 750;
+      }
+      dd {
+        margin: 0;
+        color: #bebec8;
+      }
+      @media (max-width: 650px) {
+        dl {
+          display: block;
+        }
+        dd {
+          margin: 4px 0 18px;
+        }
+      }
+      @media print {
+        @page {
+          size: letter;
+          margin: 0.6in;
+        }
+        html {
+          color-scheme: light;
+          background: white;
+          color: #101018;
+        }
+        body {
+          width: 100%;
+          font:
+            10.5pt/1.4 Manrope,
+            Arial;
+        }
+        header,
+        canvas,
+        figure,
+        details,
+        .buttons,
+        footer,
+        .logo,
+        h1 span,
+        #contact p {
+          display: none;
+        }
+        #about,
+        article,
+        #interests,
+        #contact {
+          margin: 0;
+          padding: 0;
+          border: 0;
+        }
+        #contact {
+          position: absolute;
+          top: 0;
+          right: 0;
+        }
+        #contact h2 {
+          display: none;
+        }
+        #contact::after {
+          content: "github.com/skornuta";
+          display: block;
+          text-align: right;
+        }
+        h1 {
+          font-size: 32pt;
+          margin: 5pt 0;
+        }
+        h2 {
+          font-size: 17pt;
+          border-bottom: 1px solid #ccc;
+          padding-bottom: 4pt;
+          margin: 14pt 0 8pt;
+        }
+        h3 {
+          font-size: 13pt;
+        }
+        .feature {
+          display: block;
+        }
+        dl {
+          display: grid;
+          gap: 4pt;
+          margin: 6pt 0;
+        }
+        p,
+        #about p,
+        article p,
+        #interests p,
+        dd,
+        .location {
+          font-size: 10.5pt;
+          color: #202030;
+          width: 100%;
+          max-width: none;
+          margin: 5pt 0;
+        }
+        #contact a,
+        article a {
+          font-size: 10.5pt;
+          color: #343077;
+        }
+      }
     </style>
   </head>
   <body id="top">
@@ -306,7 +414,7 @@
         >sk<span>.</span></a
       >
       <nav>
-        <a href="#projects">Work</a><a href="#interests">Now</a
+        <a href="#projects">Work</a><a href="#interests">Skills</a
         ><a href="#contact">Contact</a>
       </nav>
       <a href="https://github.com/skornuta" aria-label="GitHub"
@@ -326,83 +434,45 @@
     </header>
     <main>
       <section id="about">
-        <div class="location">
-          <svg
-            width="16"
-            height="16"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="1.8"
-          >
-            <path d="M20 10q0 5-8 12Q4 15 4 10a8 8 0 1 1 16 0Z" />
-            <circle cx="12" cy="10" r="3" /></svg
-          >San Francisco Bay Area
-        </div>
+        <div class="location">Software Developer</div>
         <h1>Stas Kornuta<span>.</span></h1>
         <p>
-          I built Geometry Web, a browser port of Geometry Dash. Now I’m getting
-          started with iOS development and vulnerability research in the
-          jailbreak community.
+          My engineering work spans GPU memory optimization and browser
+          graphics. I’m currently learning iOS development and vulnerability
+          research.
         </p>
         <div class="buttons">
-          <a href="https://geometryweb.me/">Play Geometry Web ↗︎</a
-          ><a href="#projects">My work ↓</a>
+          <a href="#projects">View work ↓</a
+          ><a href="Stas-Kornuta-Resume.pdf">Résumé ↗︎</a>
         </div>
         <canvas aria-hidden="true"></canvas>
       </section>
-      <section id="projects">
-        <h2>Geometry Web</h2>
-        <article>
-          <h3>Getting the jump right</h3>
-          <p>
-            I spent close to 100 hours building an unofficial port of Geometry
-            Dash 2.2 in TypeScript and WebGL2. You can play the main levels and
-            load community levels directly in your browser.
-          </p>
-          <p>
-            The hardest part was getting the movement to feel right. I measured
-            how the player moves in the original game and used those
-            measurements to tune the physics in my engine.
-          </p>
-          <div class="buttons">
-            <a href="https://geometryweb.me/">Play online ↗︎</a
-            ><a href="https://github.com/skornuta/geometry-web-dash"
-              >Source code ↗︎</a
-            >
-          </div>
-          <details>
-            <summary>How close is the port?</summary>
-            <p>
-              The robot and UFO still move a little differently from the
-              original. Some community levels don’t load or render correctly
-              yet.
-            </p>
-          </details>
-        </article>
-      </section>
       <section id="interests">
-        <h2>What I’m doing now</h2>
+        <h2>Technical skills</h2>
+        <dl>
+          <dt>Systems</dt>
+          <dd>C, C++, ESP32 firmware, GPU memory profiling</dd>
+          <dt>Web graphics</dt>
+          <dd>TypeScript, JavaScript, WebGL2</dd>
+          <dt>Currently learning</dt>
+          <dd>Swift, SwiftUI, iOS security</dd>
+        </dl>
         <p>
-          I’m learning Swift and SwiftUI by building my first iOS apps. I’m also
-          starting to learn how researchers in the jailbreak community
-          investigate and report iOS vulnerabilities.
-        </p>
-        <p>
-          I followed Nintendo Switch 2 jailbreaking a while back. These days my
-          focus is on iOS.
+          My research interests include how the iOS jailbreak community
+          identifies and reports vulnerabilities.
         </p>
       </section>
-      <section>
-        <h2>Past work</h2>
+      <section id="projects">
+        <h2>Open-source contributions</h2>
         <article>
           <div class="feature">
             <div>
-              <h3>VIctory · GTA VI emulation</h3>
+              <h3>VIctory memory optimization</h3>
               <p>
-                I wrote 27 patches for VIctory, an Xbox emulator. In my 4K test,
-                they freed up about 4 GB of video memory without changing what
-                the emulator drew.
+                I developed 27 patches for VIctory, an Xbox emulator, to reduce
+                memory use while running GTA VI. In my 4K test, they freed up
+                about 4 GB of video memory without changing what the emulator
+                drew.
               </p>
               <p>
                 Other developers brought parts of my work into
@@ -437,7 +507,7 @@
             </figure>
           </div>
           <details>
-            <summary>What caused the stutter?</summary>
+            <summary>Diagnosing frame stalls on NVIDIA GPUs</summary>
             <p>
               Walking around in GTA VI could stall a frame for half a second.
               When memory ran low, the emulator discarded upload buffers every
@@ -451,12 +521,28 @@
           </details>
         </article>
       </section>
+      <section id="side">
+        <h2>Side project</h2>
+        <article>
+          <h3>Geometry Web</h3>
+          <p>
+            I built and shipped an unofficial browser port of Geometry Dash 2.2
+            with TypeScript and WebGL2. I used measurements from the original
+            game to tune movement physics and added support for community
+            levels.
+          </p>
+          <a href="https://geometryweb.me/">Live demo ↗︎</a> &nbsp;
+          <a href="https://github.com/skornuta/geometry-web-dash"
+            >Source code ↗︎</a
+          >
+        </article>
+      </section>
       <section id="contact">
         <h2>Get in touch</h2>
-        <p>I’m open to internships and collaborations.</p>
-        <a href="mailto:kornutastanislaw@gmail.com"
-          >kornutastanislaw@gmail.com ↗︎</a
-        >
+        <p>
+          For internships, engineering roles or project inquiries, email me at
+        </p>
+        <a href="mailto:stas@skornuta.dev">stas@skornuta.dev ↗︎</a>
       </section>
     </main>
     <footer>
